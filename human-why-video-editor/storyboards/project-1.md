@@ -2,7 +2,7 @@
 
 **Source:** "Zerodha Explained Like You're 5" (60s, 16:9, Dec 1). Voiceover lines in `raw-footage/project-1/a-roll/`.
 **Output:** 1080x1920, 30 fps, 30.0 s, mixed to -14 LUFS. Render engine: Remotion.
-**Status:** waiting for approval.
+**Status:** approved, rendered to `exports/project-1-30s.mp4`.
 
 ## The cut
 

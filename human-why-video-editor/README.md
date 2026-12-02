@@ -23,3 +23,24 @@ A repeatable setup for turning a finished Human Why video into short vertical cu
 ## Tools
 
 FFmpeg (render, mix, loudness), whisper.cpp (word timings), yt-dlp (reference downloads), Remotion and HyperFrames (motion builds).
+
+## Build files
+
+| Path | What it does |
+|---|---|
+| `remotion/` | The Remotion project. `src/kit.tsx` holds the shared brand pieces (palette, springs, stick figures, captions, grain, vignette, progress bar). `src/Project1.tsx` holds the scenes. |
+| `build/captions.py` | Word timings for captions, spread across each sentence's measured start and end (used while Whisper has no model in the cloud session). |
+| `build/audio.py` | Places the voiceover from the storyboard's edit list, synthesizes the SFX and builds the music bed. |
+| `build/mix.sh` | Ducks the music under the voice and normalises the mix to -14 LUFS. |
+
+## Re-render project 1
+
+```bash
+cd remotion && npm install
+npx remotion render src/index.ts Project1 out/project-1-silent.mp4 --codec=h264 --crf=18
+cd .. && python3 build/audio.py raw-footage/project-1/a-roll remotion/src/captions.json remotion/out/audio
+build/mix.sh remotion/out/audio remotion/out/audio/mix.wav
+ffmpeg -i remotion/out/project-1-silent.mp4 -i remotion/out/audio/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest exports/project-1-30s.mp4
+```
+
+Preview and tweak scenes live with `npx remotion studio src/index.ts` inside `remotion/`.
