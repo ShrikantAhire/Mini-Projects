@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claude for CRM Process</title>
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  :root {
+    --ink: #1d1d1f;
+    --ink-2: #6e6e73;
+    --ink-3: #a1a1a6;
+    --line: #e5e5ea;
+    --panel: #f5f5f7;
+    --bg: #ffffff;
+    --accent: #0b5fff;
+    --accent-soft: rgba(11, 95, 255, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body {
+    font-family: "Inter", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  .slide {
+    width: 1080px; height: 1350px;
+    position: relative; overflow: hidden;
+    background: var(--bg);
+    padding: 88px 96px 0;
+    display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
+  }
+  .top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 22px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.01em;
+  }
+  .top .tag { display: flex; align-items: center; gap: 12px; }
+  .top .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .foot {
+    position: absolute; left: 96px; right: 96px; bottom: 72px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 22px; font-weight: 500; color: var(--ink-3);
+  }
+  .foot .swipe { display: flex; align-items: center; gap: 10px; color: var(--ink-2); }
+  .eyebrow {
+    font-family: "Inter Display", "Inter", sans-serif;
+    font-weight: 600; font-size: 28px; color: var(--accent);
+    letter-spacing: 0.02em; margin-top: 76px;
+  }
+  h1 {
+    font-family: "Inter Display", "Inter", sans-serif;
+    font-weight: 600; font-size: 78px; line-height: 1.04;
+    letter-spacing: -0.035em; margin-top: 22px; max-width: 880px;
+  }
+  .body {
+    font-size: 34px; line-height: 1.42; color: var(--ink-2);
+    margin-top: 32px; max-width: 840px; letter-spacing: -0.012em;
+  }
+  .card {
+    position: absolute; left: 96px; right: 96px; bottom: 150px;
+    height: 430px; background: var(--panel); border-radius: 44px;
+    padding: 48px; overflow: hidden;
+  }
+  .label {
+    font-size: 20px; font-weight: 600; color: var(--ink-3);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* Cover */
+  .cover h1 { font-size: 122px; line-height: 0.98; letter-spacing: -0.045em; margin-top: 150px; }
+  .cover h1 span { color: var(--ink-3); }
+  .cover .body { font-size: 40px; margin-top: 44px; color: var(--ink-2); }
+  .pipeline {
+    position: absolute; left: 96px; right: 96px; bottom: 170px;
+    display: flex; gap: 14px;
+  }
+  .pipeline div {
+    flex: 1; height: 112px; border-radius: 28px; background: var(--panel);
+    display: flex; flex-direction: column; justify-content: center; padding: 0 24px;
+    font-size: 21px; font-weight: 600; color: var(--ink-2);
+  }
+  .pipeline div small { font-size: 17px; font-weight: 500; color: var(--ink-3); margin-top: 6px; }
+  .pipeline div.on { background: var(--bg); box-shadow: inset 0 0 0 3px var(--accent); color: var(--ink); }
+  .pipeline div.on small { color: var(--accent); }
+
+  /* Problem rows */
+  .rows { display: flex; flex-direction: column; gap: 16px; margin-top: 22px; }
+  .row {
+    background: var(--bg); border-radius: 24px; height: 92px; padding: 0 30px;
+    display: grid; grid-template-columns: 210px 1fr auto; align-items: center;
+    font-size: 26px;
+  }
+  .row b { font-weight: 600; }
+  .row .v { color: var(--ink-3); }
+  .pill {
+    font-size: 19px; font-weight: 600; padding: 9px 18px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+
+  /* Bars */
+  .bars { display: flex; flex-direction: column; gap: 22px; margin-top: 30px; }
+  .bar { display: grid; grid-template-columns: 190px 1fr 80px; align-items: center; gap: 22px; font-size: 24px; }
+  .bar .track { height: 18px; border-radius: 9px; background: #e8e8ed; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 9px; background: var(--ink); }
+  .bar.low .fill { background: var(--accent); }
+  .bar .pct { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bar.low .pct { color: var(--accent); }
+  .cardhead { display: flex; justify-content: space-between; align-items: baseline; }
+
+  /* Loss notes */
+  .loss { display: grid; grid-template-columns: 1fr 70px 1fr; align-items: center; height: 100%; }
+  .notes { display: flex; flex-direction: column; gap: 14px; }
+  .note {
+    background: var(--bg); border-radius: 20px; padding: 18px 22px;
+    font-size: 21px; color: var(--ink-2); font-style: italic; line-height: 1.3;
+  }
+  .note:nth-child(2) { margin-left: 26px; }
+  .arrow { display: flex; justify-content: center; }
+  .cats { display: flex; flex-wrap: wrap; gap: 12px; align-content: center; }
+  .cat {
+    font-size: 23px; font-weight: 600; padding: 14px 22px; border-radius: 999px;
+    background: var(--bg); box-shadow: inset 0 0 0 2px var(--line);
+  }
+  .cat.on { background: var(--ink); color: #fff; box-shadow: none; }
+
+  /* Validation rule */
+  .say {
+    background: var(--bg); border-radius: 22px; padding: 22px 28px; margin-top: 14px;
+    font-size: 25px; line-height: 1.35;
+  }
+  .code {
+    background: var(--ink); color: #f5f5f7; border-radius: 22px; padding: 24px 28px; margin-top: 22px;
+    font-family: "JetBrains Mono", monospace; font-size: 21px; line-height: 1.5;
+  }
+  .code .k { color: #7fb0ff; }
+  .code .s { color: #ffd479; }
+  .code .m { color: #8e8e93; }
+
+  /* Doc */
+  .doc {
+    position: absolute; left: 96px; right: 96px; top: 48px; bottom: -40px;
+    background: var(--bg); border-radius: 28px; padding: 40px 48px;
+    box-shadow: 0 2px 0 var(--line), 0 30px 60px rgba(0,0,0,0.06);
+  }
+  .doc h3 { font-family: "Inter Display"; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+  .doc .meta { font-size: 18px; color: var(--ink-3); margin-top: 8px; }
+  .sec { margin-top: 26px; }
+  .sec .label { color: var(--accent); font-size: 17px; }
+  .sk { height: 13px; border-radius: 7px; background: #ececf0; margin-top: 12px; }
+
+  /* Summary */
+  .list { margin-top: 44px; border-top: 1px solid var(--line); }
+  .li {
+    display: grid; grid-template-columns: 70px 1fr 40px; align-items: center;
+    height: 92px; border-bottom: 1px solid var(--line); font-size: 31px; letter-spacing: -0.01em;
+  }
+  .li .n { font-family: "Inter Display"; font-weight: 600; font-size: 24px; color: var(--accent); }
+  .check { width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--line); }
+  .guard {
+    position: absolute; left: 96px; right: 96px; bottom: 150px;
+    background: var(--panel); border-radius: 28px; padding: 30px 34px;
+    display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start;
+    font-size: 25px; line-height: 1.4; color: var(--ink-2);
+  }
+  .guard b { color: var(--ink); font-weight: 600; }
+
+  /* CTA */
+  .cta { justify-content: center; }
+  .cta .mark { margin-top: 0; }
+  .cta h1 { font-size: 112px; line-height: 0.99; letter-spacing: -0.045em; margin-top: 48px; }
+  .cta .who { margin-top: 64px; font-size: 30px; color: var(--ink-2); line-height: 1.45; }
+  .cta .who b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- 1 Cover -->
+<section class="slide cover">
+  <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>01 / 10</div></div>
+  <h1>Fix the CRM process, <span>not the CRM.</span></h1>
+  <p class="body">Six ways I use Claude in CRM process work.</p>
+  <div class="pipeline">
+    <div>Lead<small>Defined</small></div>
+    <div>Discovery<small>Defined</small></div>
+    <div class="on">Qualified<small>Overlaps</small></div>
+    <div>Proposal<small>Defined</small></div>
+    <div>Closed<small>Defined</small></div>
+  </div>
+  <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+</section>
+
+<!-- 2 Problem -->
+<section class="slide">
+  <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>02 / 10</div></div>
+  <div class="eyebrow">The real problem</div>
+  <h1>Bad data usually starts with a bad process.</h1>
+  <p class="body">Vague stages, optional fields, no exit criteria. Claude helps you find them before you rebuild anything.</p>
+  <div class="card">
+    <div class="label">What a CRM audit usually finds</div>
+    <div class="rows">
+      <div class="row"><b>Qualified</b><span class="v">"Rep feels good about it"</span><span class="pill">Vague</span></div>
+      <div class="row"><b>Proposal</b><span class="v">No exit criteria</span><span class="pill">Missing</span></div>
+      <div class="row"><b>Next step</b><span class="v">Field not required</span><span class="pill">Optional</span></div>
+    </div>
+  </div>
+  <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+</section>
+
+<!-- 3 Stages -->
+<section class="slide">
+  <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>03 / 10</div></div>
+  <div class="eyebrow">01</div>
+  <h1>Audit your stage definitions.</h1>
+  <p class="body">Paste every stage with its exit criteria. Ask Claude where two stages overlap, or where a rep could argue for either one.</p>
+  <div class="card">
+    <svg width="792" height="334" viewBox="0 0 792 334">
+      <circle cx="300" cy="167" r="150" fill="#ffffff" stroke="#d2d2d7" stroke-width="2"/>
+      <circle cx="492" cy="167" r="150" fill="#ffffff" stroke="#d2d2d7" stroke-width="2"/>
+      <path d="M396 52 A150 150 0 0 1 396 282 A150 150 0 0 1 396 52Z" fill="rgba(11,95,255,0.12)" stroke="#0b5fff" stroke-width="3"/>
+      <text x="215" y="160" font-family="Inter Display" font-weight="600" font-size="28" fill="#1d1d1f" text-anchor="middle">Discovery</text>
+      <text x="215" y="194" font-family="Inter" font-size="19" fill="#86868b" text-anchor="middle">Pain confirmed</text>
+      <text x="577" y="160" font-family="Inter Display" font-weight="600" font-size="28" fill="#1d1d1f" text-anchor="middle">Qualified</text>
+      <text x="577" y="194" font-family="Inter" font-size="19" fill="#86868b" text-anchor="middle">Budget discussed</text>
+      <text x="396" y="164" font-family="Inter Display" font-weight="600" font-size="22" fill="#0b5fff" text-anchor="middle">Either</text>
+      <text x="396" y="192" font-family="Inter Display" font-weight="600" font-size="22" fill="#0b5fff" text-anchor="middle">one?</text>
+    </svg>
+  </div>
+  <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+</section>
+
+<!-- 4 Written vs real -->
+<section class="slide">
+  <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>04 / 10</div></div>
+  <div class="eyebrow">02</div>
+  <h1>Compare the written process with the real one.</h1>
+  <p class="body">Give Claude your SOP and 20 anonymised deal histories. It shows which steps reps skip, and where.</p>
+  <div class="card">
+    <svg width="792" height="334" viewBox="0 0 792 334">
+      <text x="0" y="40" font-family="Inter" font-weight="600" font-size="19" letter-spacing="1.5" fill="#a1a1a6">WRITTEN</text>
+      <line x1="40" y1="96" x2="752" y2="96" stroke="#1d1d1f" stroke-width="3"/>
+      <g fill="#1d1d1f">
+        <circle cx="40" cy="96" r="13"/><circle cx="182" cy="96" r="13"/><circle cx="325" cy="96" r="13"/>
+        <circle cx="467" cy="96" r="13"/><circle cx="610" cy="96" r="13"/><circle cx="752" cy="96" r="13"/>
+      </g>
+      <text x="0" y="214" font-family="Inter" font-weight="600" font-size="19" letter-spacing="1.5" fill="#a1a1a6">ACTUAL</text>
+      <line x1="40" y1="270" x2="182" y2="270" stroke="#1d1d1f" stroke-width="3"/>
+      <line x1="182" y1="270" x2="467" y2="270" stroke="#d2d2d7" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <line x1="467" y1="270" x2="752" y2="270" stroke="#1d1d1f" stroke-width="3"/>
+      <path d="M182 256 C 230 170, 420 170, 467 256" fill="none" stroke="#0b5fff" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M454 246 L467 258 L472 241" fill="none" stroke="#0b5fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="40" cy="270" r="13" fill="#1d1d1f"/><circle cx="182" cy="270" r="13" fill="#1d1d1f"/>
+      <circle cx="325" cy="270" r="12" fill="#f5f5f7" stroke="#c7c7cc" stroke-width="2.5"/>
+      <circle cx="467" cy="270" r="13" fill="#1d1d1f"/><circle cx="610" cy="270" r="13" fill="#1d1d1f"/><circle cx="752" cy="270" r="13" fill="#1d1d1f"/>
+      <text x="325" y="182" font-family="Inter Display" font-weight="600" font-size="21" fill="#0b5fff" text-anchor="middle">Step 3 skipped in 14 of 20 deals</text>
+      <text x="325" y="318" font-family="Inter" font-size="18" fill="#86868b" text-anchor="middle">Illustrative</text>
+    </svg>
+  </div>
+  <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+</section>
+
+<!-- 5 Profile data -->
+<section class="slide">
+  <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>05 / 10</div></div>
+  <div class="eyebrow">03</div>
+  <h1>Profile the data before you clean it.</h1>
+  <p class="body">Upload a field export. Ask for fill rates, duplicate patterns and picklist values nobody uses.</p>
+  <div class="card">
+    <div class="cardhead"><div class="label">Field fill rate</div><div style="font-size:18px;color:#a1a1a6">Illustrative</div></div>
+    <div class="bars">
+      <div class="bar"><span>Industry</span><div class="track"><div class="fill" style="width:94%"></div></div><span class="pct">94%</span></div>
+      <div class="bar"><span>Close date</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="pct">88%</span></div>
+      <div class="bar"><span>Next step</span><div class="track"><div class="fill" style="width:41%"></div></div><span class="pct">41%</span></div>
+      <div class="bar low"><span>Competitor</span><div class="track"><div class="fill" style="width:12%"></div></div><span class="pct">12%</span></div>
+      <div class="bar low"><span>Loss reason</span><div class="track"><div class="fill" style="width:9%"></div></div><span class="pct">9%</span></div>
+    </div>
+  </div>
+  <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+</section>
+
+<!-- 6 Loss notes -->
+<section class="slide">
+  <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>06 / 10</div></div>
+  <div class="eyebrow">04</div>
+  <h1>Turn loss notes into a picklist.</h1>
+  <p class="body">Free-text loss reasons can't be reported on. Claude groups them into six to eight reasons your team can pick from.</p>
+  <div class="card">
+    <div class="loss">
+      <div class="notes">
+        <div class="note">"went w/ cheaper option"</div>
+        <div class="note">"budget frozen till Q3"</div>
+        <div class="note">"staying on spreadsheets for now"</div>
+      </div>
+      <div class="arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0b5fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="cats">
+        <span class="cat on">Price</span><span class="cat on">Timing</span><span class="cat on">No decision</span>
+        <span class="cat">Competitor</span><span class="cat">Product fit</span><span class="cat">Champion left</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+</section>
+
+<!-- 7 Validation -->
+<section class="slide">
+  <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>07 / 10</div></div>
+  <div class="eyebrow">05</div>
+  <h1>Write validation rules in plain English.</h1>
+  <p class="body">Describe the rule. Claude drafts the formula and the error message reps will see. Your admin tests it before it goes live.</p>
+  <div class="card" style="padding:40px 44px">
+    <div class="label">You write</div>
+    <div class="say">A deal can't move to Closed Lost without a loss reason.</div>
+    <div class="code"><span class="k">AND</span>(<br>&nbsp;&nbsp;<span class="k">ISPICKVAL</span>(StageName, <span class="s">"Closed Lost"</span>),<br>&nbsp;&nbsp;<span class="k">ISBLANK</span>(<span class="k">TEXT</span>(Loss_Reason__c))<br>)<br><span class="m">Error: Pick a loss reason before closing this deal.</span></div>
+  </div>
+  <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+</section>
+
+<!-- 8 Requirements -->
+<section class="slide">
+  <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>08 / 10</div></div>
+  <div class="eyebrow">06</div>
+  <h1>Draft the requirements from workshop notes.</h1>
+  <p class="body">Get user stories, acceptance criteria and the open questions for your next stakeholder meeting.</p>
+  <div class="card">
+    <div class="doc">
+      <h3>CRM change: loss reason capture</h3>
+      <div class="meta">Draft 1 · from workshop notes</div>
+      <div class="sec"><div class="label">User story</div><div class="sk" style="width:92%"></div><div class="sk" style="width:64%"></div></div>
+      <div class="sec"><div class="label">Acceptance criteria</div><div class="sk" style="width:84%"></div><div class="sk" style="width:76%"></div></div>
+      <div class="sec"><div class="label">Open questions</div><div class="sk" style="width:58%"></div></div>
+    </div>
+  </div>
+  <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+</section>
+
+<!-- 9 Summary -->
+<section class="slide">
+  <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>09 / 10</div></div>
+  <div class="eyebrow">Checklist</div>
+  <h1>Six places to start.</h1>
+  <div class="list">
+    <div class="li"><span class="n">01</span><span>Audit stage definitions</span><span class="check"></span></div>
+    <div class="li"><span class="n">02</span><span>Compare written and real process</span><span class="check"></span></div>
+    <div class="li"><span class="n">03</span><span>Profile the data</span><span class="check"></span></div>
+    <div class="li"><span class="n">04</span><span>Turn loss notes into a picklist</span><span class="check"></span></div>
+    <div class="li"><span class="n">05</span><span>Draft validation rules</span><span class="check"></span></div>
+    <div class="li"><span class="n">06</span><span>Draft the requirements</span><span class="check"></span></div>
+  </div>
+  <div class="guard">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0b5fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div><b>Before you paste anything:</b> remove customer names, emails and deal values. Check every number Claude gives you.</div>
+  </div>
+  <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+</section>
+
+<!-- 10 CTA -->
+<section class="slide cta">
+  <div class="top" style="position:absolute;left:96px;right:96px;top:88px"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>10 / 10</div></div>
+  <svg class="mark" width="72" height="88" viewBox="0 0 72 88"><path d="M8 6h56v76L36 62 8 82z" fill="none" stroke="#0b5fff" stroke-width="5" stroke-linejoin="round"/></svg>
+  <h1>Save this for your next CRM review.</h1>
+  <p class="who"><b>Shrikant Ahire</b><br>Practical Claude workflows for sales and operations.</p>
+</section>
+
+</body>
+</html>
