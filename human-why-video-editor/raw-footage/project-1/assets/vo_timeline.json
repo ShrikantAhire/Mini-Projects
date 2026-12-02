@@ -1,0 +1,79 @@
+[
+ {
+  "key": "n1",
+  "start": 0.15,
+  "end": 11.344,
+  "text": "This broker charges zero rupees to buy shares. It took no investor money, and it runs no ads. Yet in one year, it made about four thousand seven hundred crore in profit.",
+  "voice": "am_michael"
+ },
+ {
+  "key": "n2",
+  "start": 11.702,
+  "end": 14.885,
+  "text": "So how does a company that charges nothing make that much?",
+  "voice": "am_michael"
+ },
+ {
+  "key": "n3",
+  "start": 15.302,
+  "end": 22.583,
+  "text": "Bengaluru, the late nineties. Teenager Nithin Kamath starts trading stocks, and works night shifts at a call centre.",
+  "voice": "am_michael"
+ },
+ {
+  "key": "b1",
+  "start": 22.802,
+  "end": 24.673,
+  "text": "That's half a percent of your trade, sir.",
+  "voice": "am_onyx"
+ },
+ {
+  "key": "k1",
+  "start": 24.902,
+  "end": 26.459,
+  "text": "For pressing one button?",
+  "voice": "am_echo"
+ },
+ {
+  "key": "n4",
+  "start": 26.702,
+  "end": 31.382,
+  "text": "Big brokers took a slice of every trade. The more you traded, the more they took.",
+  "voice": "am_michael"
+ },
+ {
+  "key": "n5",
+  "start": 31.502,
+  "end": 37.98,
+  "text": "In 2010, Nithin and his brother Nikhil start Zerodha. Zero, plus rodha, meaning barrier.",
+  "voice": "am_michael"
+ },
+ {
+  "key": "n6",
+  "start": 38.102,
+  "end": 44.051,
+  "text": "A flat twenty rupees a trade. And from 2015, buying shares to keep costs nothing.",
+  "voice": "am_michael"
+ },
+ {
+  "key": "b2",
+  "start": 44.402,
+  "end": 46.22,
+  "text": "Zero? Then how do they make money?",
+  "voice": "am_onyx"
+ },
+ {
+  "key": "n7",
+  "start": 46.502,
+  "end": 53.827,
+  "text": "Millions of customers, a small team, almost no marketing. By 2019, it was India's biggest broker.",
+  "voice": "am_michael"
+ },
+ {
+  "key": "n8",
+  "start": 54.003,
+  "end": 57.893,
+  "text": "It earns a little from millions of people, instead of a lot from a few.",
+  "voice": "am_michael"
+ }
+]
