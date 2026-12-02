@@ -10,194 +10,186 @@
     --ink-2: #6e6e73;
     --ink-3: #a1a1a6;
     --line: #e5e5ea;
-    --panel: #f5f5f7;
+    --panel: #f2f2f5;
     --bg: #ffffff;
-    --accent: #0b5fff;
-    --accent-soft: rgba(11, 95, 255, 0.08);
     --raised: #ffffff;
+    --sunk: #f5f5f7;
     --track: #e8e8ed;
+    --accent: #0b5fff;
+    --accent-soft: rgba(11, 95, 255, 0.10);
+    --on-accent: #ffffff;
+    --shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 40px 80px -24px rgba(16, 24, 40, 0.22);
     --code-bg: #1d1d1f;
   }
   body.dark {
     --ink: #f5f5f7;
     --ink-2: #a1a1a6;
     --ink-3: #6e6e73;
-    --line: #2c2c2e;
-    --panel: #161618;
+    --line: #2f2f32;
+    --panel: #111113;
     --bg: #000000;
+    --raised: #1f1f22;
+    --sunk: #2a2a2d;
+    --track: #2f2f32;
     --accent: #3b82ff;
-    --accent-soft: rgba(59, 130, 255, 0.16);
-    --raised: #242426;
-    --track: #2c2c2e;
+    --accent-soft: rgba(59, 130, 255, 0.18);
+    --shadow: 0 0 0 1px #2f2f32, 0 40px 80px -24px rgba(0, 0, 0, 0.9);
     --code-bg: #0b0b0c;
   }
-  .dark svg [fill="#1d1d1f"] { fill: #f5f5f7; }
-  .dark svg [stroke="#1d1d1f"] { stroke: #f5f5f7; }
-  .dark svg [fill="#ffffff"] { fill: #242426; }
-  .dark svg [stroke="#d2d2d7"] { stroke: #3a3a3c; }
-  .dark svg [fill="#f5f5f7"] { fill: #161618; }
-  .dark svg [stroke="#c7c7cc"] { stroke: #48484a; }
-  .dark svg [fill="#0b5fff"] { fill: #3b82ff; }
-  .dark svg [stroke="#0b5fff"] { stroke: #3b82ff; }
-  .dark svg [fill="rgba(11,95,255,0.12)"] { fill: rgba(59,130,255,0.22); }
-  .dark .code { box-shadow: inset 0 0 0 1px #2c2c2e; }
-  .dark .doc { box-shadow: 0 0 0 1px #2c2c2e; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); }
-  body {
-    font-family: "Inter", sans-serif;
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-    font-feature-settings: "ss01", "cv11";
-  }
+  body { font-family: "Inter", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+
   .slide {
-    width: 1080px; height: 1350px;
-    position: relative; overflow: hidden;
-    background: var(--bg);
-    padding: 88px 96px 0;
-    display: flex; flex-direction: column;
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    background: var(--bg); padding: 88px 96px 0;
     page-break-after: always; break-after: page;
   }
-  .top {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 22px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.01em;
-  }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 500; color: var(--ink-3); }
   .top .tag { display: flex; align-items: center; gap: 12px; }
   .top .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .eyebrow { font-family: "Inter Display", "Inter"; font-weight: 600; font-size: 28px; color: var(--accent); letter-spacing: 0.02em; margin-top: 56px; }
+  h1 { font-family: "Inter Display", "Inter"; font-weight: 600; font-size: 74px; line-height: 1.03; letter-spacing: -0.035em; margin-top: 18px; max-width: 900px; }
+  .lede { font-size: 31px; line-height: 1.38; color: var(--ink-2); margin-top: 22px; max-width: 860px; letter-spacing: -0.01em; }
+
+  .art { position: absolute; left: 0; right: 0; top: 530px; bottom: 0; background: var(--panel); overflow: hidden; }
   .foot {
-    position: absolute; left: 96px; right: 96px; bottom: 72px;
+    position: absolute; left: 96px; right: 96px; bottom: 54px; z-index: 5;
     display: flex; justify-content: space-between; align-items: center;
     font-size: 22px; font-weight: 500; color: var(--ink-3);
   }
   .foot .swipe { display: flex; align-items: center; gap: 10px; color: var(--ink-2); }
-  .eyebrow {
-    font-family: "Inter Display", "Inter", sans-serif;
-    font-weight: 600; font-size: 28px; color: var(--accent);
-    letter-spacing: 0.02em; margin-top: 76px;
+
+  .win { position: absolute; background: var(--raised); border-radius: 28px; box-shadow: var(--shadow); overflow: hidden; }
+  .win .bar {
+    height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 26px;
+    border-bottom: 1px solid var(--line); font-size: 19px; font-weight: 600; color: var(--ink-2);
   }
-  h1 {
-    font-family: "Inter Display", "Inter", sans-serif;
-    font-weight: 600; font-size: 78px; line-height: 1.04;
-    letter-spacing: -0.035em; margin-top: 22px; max-width: 880px;
+  .win .bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--track); }
+  .win .bar span { margin-left: 14px; }
+
+  .bubble {
+    position: absolute; z-index: 4; background: var(--accent); color: var(--on-accent);
+    border-radius: 30px; padding: 24px 30px 26px; font-size: 27px; line-height: 1.32; font-weight: 500;
+    letter-spacing: -0.01em; box-shadow: 0 30px 60px -18px rgba(11, 95, 255, 0.55); max-width: 540px;
   }
-  .body {
-    font-size: 34px; line-height: 1.42; color: var(--ink-2);
-    margin-top: 32px; max-width: 840px; letter-spacing: -0.012em;
-  }
-  .card {
-    position: absolute; left: 96px; right: 96px; bottom: 150px;
-    height: 430px; background: var(--panel); border-radius: 44px;
-    padding: 48px; overflow: hidden;
-  }
-  .label {
-    font-size: 20px; font-weight: 600; color: var(--ink-3);
-    letter-spacing: 0.08em; text-transform: uppercase;
-  }
+  .bubble .who { display: flex; gap: 10px; align-items: center; font-size: 17px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-bottom: 8px; }
+  .ill { position: absolute; z-index: 5; font-size: 17px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.02em; }
+
+  .sk { height: 12px; border-radius: 6px; background: var(--track); }
+  .lbl { font-size: 17px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+  .ring { box-shadow: inset 0 0 0 3px var(--accent); }
 
   /* Cover */
-  .cover h1 { font-size: 122px; line-height: 0.98; letter-spacing: -0.045em; margin-top: 150px; }
+  .cover h1 { font-size: 116px; line-height: 0.97; letter-spacing: -0.045em; margin-top: 96px; }
   .cover h1 span { color: var(--ink-3); }
-  .cover .body { font-size: 40px; margin-top: 44px; color: var(--ink-2); }
-  .pipeline {
-    position: absolute; left: 96px; right: 96px; bottom: 170px;
-    display: flex; gap: 14px;
-  }
-  .pipeline div {
-    flex: 1; height: 112px; border-radius: 28px; background: var(--panel);
-    display: flex; flex-direction: column; justify-content: center; padding: 0 24px;
-    font-size: 21px; font-weight: 600; color: var(--ink-2);
-  }
-  .pipeline div small { font-size: 17px; font-weight: 500; color: var(--ink-3); margin-top: 6px; }
-  .pipeline div.on { background: var(--raised); box-shadow: inset 0 0 0 3px var(--accent); color: var(--ink); }
-  .pipeline div.on small { color: var(--accent); }
+  .cover .lede { font-size: 36px; margin-top: 34px; }
+  .cover .art { top: 700px; }
+  .kan { display: flex; gap: 16px; padding: 24px; }
+  .kcol { width: 196px; flex: none; border-radius: 20px; padding: 14px; background: var(--sunk); }
+  .kcol.hot { background: var(--accent-soft); box-shadow: inset 0 0 0 3px var(--accent); }
+  .kcol h4 { font-size: 19px; font-weight: 600; display: flex; justify-content: space-between; margin: 4px 4px 14px; }
+  .kcol h4 em { font-style: normal; color: var(--ink-3); font-weight: 500; }
+  .kcol.hot h4 em { color: var(--accent); }
+  .kc { background: var(--raised); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+  .kc .r { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .av { width: 26px; height: 26px; border-radius: 50%; background: var(--track); flex: none; }
+  .kc b { font-size: 17px; font-weight: 600; }
 
-  /* Problem rows */
-  .rows { display: flex; flex-direction: column; gap: 16px; margin-top: 22px; }
-  .row {
-    background: var(--raised); border-radius: 24px; height: 92px; padding: 0 30px;
-    display: grid; grid-template-columns: 210px 1fr auto; align-items: center;
-    font-size: 26px;
-  }
-  .row b { font-weight: 600; }
-  .row .v { color: var(--ink-3); }
-  .pill {
-    font-size: 19px; font-weight: 600; padding: 9px 18px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent);
-  }
+  /* Record */
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 30px; }
+  .field { background: var(--sunk); border-radius: 18px; padding: 18px 22px; position: relative; }
+  .field .k { font-size: 17px; color: var(--ink-3); font-weight: 500; }
+  .field .v { font-size: 25px; font-weight: 600; margin-top: 6px; }
+  .field .v.empty { color: var(--ink-3); font-weight: 500; }
+  .field.flag { background: var(--accent-soft); box-shadow: inset 0 0 0 3px var(--accent); }
+  .field .chip { position: absolute; right: 18px; top: 18px; font-size: 15px; font-weight: 700; color: var(--on-accent); background: var(--accent); padding: 5px 12px; border-radius: 999px; }
 
-  /* Bars */
-  .bars { display: flex; flex-direction: column; gap: 22px; margin-top: 30px; }
-  .bar { display: grid; grid-template-columns: 190px 1fr 80px; align-items: center; gap: 22px; font-size: 24px; }
-  .bar .track { height: 18px; border-radius: 9px; background: var(--track); overflow: hidden; }
-  .bar .fill { height: 100%; border-radius: 9px; background: var(--ink); }
-  .bar.low .fill { background: var(--accent); }
-  .bar .pct { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .bar.low .pct { color: var(--accent); }
-  .cardhead { display: flex; justify-content: space-between; align-items: baseline; }
+  /* Criteria */
+  .crit { padding: 28px 30px; }
+  .crit h3 { font-family: "Inter Display"; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }
+  .crit .sub { font-size: 18px; color: var(--ink-3); margin-top: 4px; }
+  .ci { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 16px 18px; border-radius: 16px; background: var(--sunk); font-size: 23px; font-weight: 500; }
+  .ci.dup { background: var(--accent-soft); box-shadow: inset 0 0 0 2.5px var(--accent); }
+  .ck { width: 28px; height: 28px; border-radius: 50%; background: var(--track); flex: none; display: grid; place-items: center; }
+  .ci.dup .ck { background: var(--accent); }
 
-  /* Loss notes */
-  .loss { display: grid; grid-template-columns: 1fr 70px 1fr; align-items: center; height: 100%; }
-  .notes { display: flex; flex-direction: column; gap: 14px; }
+  /* Flow */
+  .lane { padding: 26px 30px 0; }
+  .chips { display: flex; align-items: center; gap: 0; margin-top: 14px; }
+  .chip2 { width: 128px; height: 64px; border-radius: 16px; background: var(--sunk); display: grid; place-items: center; font-size: 18px; font-weight: 600; flex: none; }
+  .chip2.ghost { background: transparent; box-shadow: inset 0 0 0 2.5px var(--track); color: var(--ink-3); border: none; }
+  .link { width: 22px; height: 3px; background: var(--track); flex: none; }
+
+  /* Dashboard */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 26px 26px 0; }
+  .tile { background: var(--sunk); border-radius: 20px; padding: 22px; }
+  .tile .n { font-family: "Inter Display"; font-size: 54px; font-weight: 600; letter-spacing: -0.03em; margin-top: 6px; }
+  .tile.hot { background: var(--accent-soft); box-shadow: inset 0 0 0 3px var(--accent); }
+  .tile.hot .n { color: var(--accent); }
+  .bars { padding: 24px 30px; display: flex; flex-direction: column; gap: 18px; }
+  .bar2 { display: grid; grid-template-columns: 170px 1fr 70px; gap: 18px; align-items: center; font-size: 21px; }
+  .bar2 .t { height: 16px; border-radius: 8px; background: var(--track); overflow: hidden; }
+  .bar2 .f { height: 100%; border-radius: 8px; background: var(--ink); }
+  .bar2.lo .f { background: var(--accent); }
+  .bar2 .p { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bar2.lo .p { color: var(--accent); }
+
+  /* Notes */
   .note {
-    background: var(--raised); border-radius: 20px; padding: 18px 22px;
-    font-size: 21px; color: var(--ink-2); font-style: italic; line-height: 1.3;
+    position: absolute; width: 330px; background: var(--raised); border-radius: 20px; padding: 22px 24px;
+    font-size: 21px; line-height: 1.35; color: var(--ink-2); font-style: italic; box-shadow: var(--shadow);
   }
-  .note:nth-child(2) { margin-left: 26px; }
-  .arrow { display: flex; justify-content: center; }
-  .cats { display: flex; flex-wrap: wrap; gap: 12px; align-content: center; }
-  .cat {
-    font-size: 23px; font-weight: 600; padding: 14px 22px; border-radius: 999px;
-    background: var(--raised); box-shadow: inset 0 0 0 2px var(--line);
-  }
-  .cat.on { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .note small { display: block; font-style: normal; font-size: 15px; color: var(--ink-3); margin-bottom: 8px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 
-  /* Validation rule */
-  .say {
-    background: var(--raised); border-radius: 22px; padding: 22px 28px; margin-top: 14px;
-    font-size: 25px; line-height: 1.35;
-  }
+  /* Form */
+  .form { padding: 30px; }
+  .fl { font-size: 18px; font-weight: 600; color: var(--ink-2); margin-top: 18px; }
+  .inp { height: 66px; border-radius: 16px; background: var(--sunk); margin-top: 10px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 23px; font-weight: 500; }
+  .inp.err { background: var(--accent-soft); box-shadow: inset 0 0 0 3px var(--accent); color: var(--ink-3); }
+  .errmsg { display: flex; gap: 12px; align-items: center; margin-top: 14px; font-size: 20px; font-weight: 600; color: var(--accent); }
+  .btns { display: flex; justify-content: flex-end; gap: 14px; margin-top: 26px; }
+  .btn { height: 58px; padding: 0 28px; border-radius: 999px; display: grid; place-items: center; font-size: 20px; font-weight: 600; background: var(--sunk); }
+  .btn.pri { background: var(--ink); color: var(--bg); opacity: 0.35; }
   .code {
-    background: var(--code-bg); color: #f5f5f7; border-radius: 22px; padding: 24px 28px; margin-top: 22px;
-    font-family: "JetBrains Mono", monospace; font-size: 21px; line-height: 1.5;
+    position: absolute; background: var(--code-bg); color: #f5f5f7; border-radius: 24px; padding: 26px 30px;
+    font-family: "JetBrains Mono", monospace; font-size: 19px; line-height: 1.55; box-shadow: var(--shadow);
   }
-  .code .k { color: #7fb0ff; }
-  .code .s { color: #ffd479; }
-  .code .m { color: #8e8e93; }
+  .code .k { color: #7fb0ff; } .code .s { color: #ffd479; } .code .m { color: #8e8e93; }
 
   /* Doc */
-  .doc {
-    position: absolute; left: 96px; right: 96px; top: 48px; bottom: -40px;
-    background: var(--raised); border-radius: 28px; padding: 40px 48px;
-    box-shadow: 0 2px 0 var(--line), 0 30px 60px rgba(0,0,0,0.06);
-  }
-  .doc h3 { font-family: "Inter Display"; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
-  .doc .meta { font-size: 18px; color: var(--ink-3); margin-top: 8px; }
-  .sec { margin-top: 26px; }
-  .sec .label { color: var(--accent); font-size: 17px; }
-  .sk { height: 13px; border-radius: 7px; background: var(--track); margin-top: 12px; }
+  .doc { padding: 34px 40px; }
+  .doc h3 { font-family: "Inter Display"; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
+  .doc .meta { font-size: 18px; color: var(--ink-3); margin-top: 6px; }
+  .sec { margin-top: 24px; }
+  .sec .lbl { color: var(--accent); }
+  .sec p { font-size: 22px; line-height: 1.45; margin-top: 8px; color: var(--ink); }
+  .sec p.q { color: var(--ink-2); }
 
-  /* Summary */
-  .list { margin-top: 44px; border-top: 1px solid var(--line); }
-  .li {
-    display: grid; grid-template-columns: 70px 1fr 40px; align-items: center;
-    height: 92px; border-bottom: 1px solid var(--line); font-size: 31px; letter-spacing: -0.01em;
-  }
-  .li .n { font-family: "Inter Display"; font-weight: 600; font-size: 24px; color: var(--accent); }
-  .check { width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--line); }
+  /* Checklist */
+  .list { margin-top: 38px; }
+  .li { display: grid; grid-template-columns: 84px 1fr 40px; align-items: center; height: 98px; border-bottom: 1px solid var(--line); font-size: 30px; letter-spacing: -0.01em; }
+  .ico { width: 62px; height: 62px; border-radius: 18px; background: var(--panel); display: grid; place-items: center; }
+  .ico svg { stroke: var(--accent); }
+  .box { width: 34px; height: 34px; border-radius: 10px; box-shadow: inset 0 0 0 2.5px var(--track); }
   .guard {
-    position: absolute; left: 96px; right: 96px; bottom: 150px;
-    background: var(--panel); border-radius: 28px; padding: 30px 34px;
-    display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start;
-    font-size: 25px; line-height: 1.4; color: var(--ink-2);
+    position: absolute; left: 96px; right: 96px; bottom: 140px; background: var(--panel); border-radius: 26px;
+    padding: 28px 32px; display: grid; grid-template-columns: 54px 1fr; gap: 16px; font-size: 24px; line-height: 1.4; color: var(--ink-2);
   }
   .guard b { color: var(--ink); font-weight: 600; }
 
   /* CTA */
-  .cta { justify-content: center; }
-  .cta .mark { margin-top: 0; }
-  .cta h1 { font-size: 112px; line-height: 0.99; letter-spacing: -0.045em; margin-top: 48px; }
-  .cta .who { margin-top: 64px; font-size: 30px; color: var(--ink-2); line-height: 1.45; }
+  .cta h1 { font-size: 108px; line-height: 0.98; letter-spacing: -0.045em; margin-top: 96px; }
+  .cta .who { margin-top: 40px; font-size: 30px; color: var(--ink-2); line-height: 1.45; }
   .cta .who b { color: var(--ink); font-weight: 600; }
+  .cta .art { top: 720px; }
+  .mini {
+    position: absolute; width: 300px; height: 375px; background: var(--raised); border-radius: 26px; box-shadow: var(--shadow);
+    padding: 28px; display: flex; flex-direction: column;
+  }
+  .mini .num { font-family: "Inter Display"; font-weight: 600; font-size: 22px; color: var(--accent); }
+  .mini .t { font-family: "Inter Display"; font-weight: 600; font-size: 32px; line-height: 1.05; letter-spacing: -0.03em; margin-top: 10px; }
+  .mini .ico { margin-top: auto; }
 </style>
 </head>
 <body>
@@ -206,13 +198,39 @@
 <section class="slide cover">
   <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>01 / 10</div></div>
   <h1>Fix the CRM process, <span>not the CRM.</span></h1>
-  <p class="body">Six ways I use Claude in CRM process work.</p>
-  <div class="pipeline">
-    <div>Lead<small>Defined</small></div>
-    <div>Discovery<small>Defined</small></div>
-    <div class="on">Qualified<small>Overlaps</small></div>
-    <div>Proposal<small>Defined</small></div>
-    <div>Closed<small>Defined</small></div>
+  <p class="lede">Six ways I use Claude in CRM process work.</p>
+  <div class="art">
+    <div class="win" style="left:96px; top:70px; width:1140px; height:640px">
+      <div class="bar"><i></i><i></i><i></i><span>Pipeline · Q3</span></div>
+      <div class="kan">
+        <div class="kcol"><h4>Lead <em>12</em></h4>
+          <div class="kc"><div class="sk" style="width:80%"></div><div class="r"><span class="av"></span><b>$18k</b></div></div>
+          <div class="kc"><div class="sk" style="width:62%"></div><div class="r"><span class="av"></span><b>$9k</b></div></div>
+          <div class="kc"><div class="sk" style="width:72%"></div><div class="r"><span class="av"></span><b>$31k</b></div></div>
+        </div>
+        <div class="kcol"><h4>Discovery <em>8</em></h4>
+          <div class="kc"><div class="sk" style="width:70%"></div><div class="r"><span class="av"></span><b>$42k</b></div></div>
+          <div class="kc"><div class="sk" style="width:84%"></div><div class="r"><span class="av"></span><b>$12k</b></div></div>
+          <div class="kc"><div class="sk" style="width:58%"></div><div class="r"><span class="av"></span><b>$27k</b></div></div>
+        </div>
+        <div class="kcol hot"><h4>Qualified <em>9</em></h4>
+          <div class="kc"><div class="sk" style="width:76%"></div><div class="r"><span class="av"></span><b>$56k</b></div></div>
+          <div class="kc"><div class="sk" style="width:64%"></div><div class="r"><span class="av"></span><b>$22k</b></div></div>
+          <div class="kc"><div class="sk" style="width:82%"></div><div class="r"><span class="av"></span><b>$15k</b></div></div>
+        </div>
+        <div class="kcol"><h4>Proposal <em>4</em></h4>
+          <div class="kc"><div class="sk" style="width:68%"></div><div class="r"><span class="av"></span><b>$64k</b></div></div>
+          <div class="kc"><div class="sk" style="width:78%"></div><div class="r"><span class="av"></span><b>$38k</b></div></div>
+        </div>
+        <div class="kcol"><h4>Closed <em>3</em></h4>
+          <div class="kc"><div class="sk" style="width:74%"></div><div class="r"><span class="av"></span><b>$47k</b></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bubble" style="left:150px; top:350px; max-width:470px">
+      <div class="who"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Claude</div>
+      Discovery and Qualified share 2 of 3 exit criteria.
+    </div>
   </div>
   <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
 </section>
@@ -222,14 +240,24 @@
   <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>02 / 10</div></div>
   <div class="eyebrow">The real problem</div>
   <h1>Bad data usually starts with a bad process.</h1>
-  <p class="body">Vague stages, optional fields, no exit criteria. Claude helps you find them before you rebuild anything.</p>
-  <div class="card">
-    <div class="label">What a CRM audit usually finds</div>
-    <div class="rows">
-      <div class="row"><b>Qualified</b><span class="v">"Rep feels good about it"</span><span class="pill">Vague</span></div>
-      <div class="row"><b>Proposal</b><span class="v">No exit criteria</span><span class="pill">Missing</span></div>
-      <div class="row"><b>Next step</b><span class="v">Field not required</span><span class="pill">Optional</span></div>
+  <p class="lede">Claude finds the gaps before you rebuild anything.</p>
+  <div class="art">
+    <div class="win" style="left:96px; top:64px; width:888px; height:520px">
+      <div class="bar"><i></i><i></i><i></i><span>Northwind · Renewal</span></div>
+      <div class="fields">
+        <div class="field"><div class="k">Stage</div><div class="v">Qualified</div></div>
+        <div class="field"><div class="k">Amount</div><div class="v">$48,000</div></div>
+        <div class="field flag"><span class="chip">Empty</span><div class="k">Next step</div><div class="v empty">Not set</div></div>
+        <div class="field flag"><span class="chip">Past due</span><div class="k">Close date</div><div class="v">30 Sep</div></div>
+        <div class="field"><div class="k">Owner</div><div class="v">J. Patel</div></div>
+        <div class="field flag"><span class="chip">Vague</span><div class="k">Exit criteria</div><div class="v empty">"Feels good"</div></div>
+      </div>
     </div>
+    <div class="bubble" style="right:60px; top:500px; max-width:440px">
+      <div class="who"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Claude</div>
+      41% of open deals have no next step.
+    </div>
+    <div class="ill" style="left:96px; top:612px">Illustrative</div>
   </div>
   <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
 </section>
@@ -239,19 +267,24 @@
   <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>03 / 10</div></div>
   <div class="eyebrow">01</div>
   <h1>Audit your stage definitions.</h1>
-  <p class="body">Paste every stage with its exit criteria. Ask Claude where two stages overlap, or where a rep could argue for either one.</p>
-  <div class="card">
-    <svg width="792" height="334" viewBox="0 0 792 334">
-      <circle cx="300" cy="167" r="150" fill="#ffffff" stroke="#d2d2d7" stroke-width="2"/>
-      <circle cx="492" cy="167" r="150" fill="#ffffff" stroke="#d2d2d7" stroke-width="2"/>
-      <path d="M396 52 A150 150 0 0 1 396 282 A150 150 0 0 1 396 52Z" fill="rgba(11,95,255,0.12)" stroke="#0b5fff" stroke-width="3"/>
-      <text x="215" y="160" font-family="Inter Display" font-weight="600" font-size="28" fill="#1d1d1f" text-anchor="middle">Discovery</text>
-      <text x="215" y="194" font-family="Inter" font-size="19" fill="#86868b" text-anchor="middle">Pain confirmed</text>
-      <text x="577" y="160" font-family="Inter Display" font-weight="600" font-size="28" fill="#1d1d1f" text-anchor="middle">Qualified</text>
-      <text x="577" y="194" font-family="Inter" font-size="19" fill="#86868b" text-anchor="middle">Budget discussed</text>
-      <text x="396" y="164" font-family="Inter Display" font-weight="600" font-size="22" fill="#0b5fff" text-anchor="middle">Either</text>
-      <text x="396" y="192" font-family="Inter Display" font-weight="600" font-size="22" fill="#0b5fff" text-anchor="middle">one?</text>
-    </svg>
+  <p class="lede">Ask where two stages overlap, or where a rep could argue either way.</p>
+  <div class="art">
+    <div class="win crit" style="left:96px; top:64px; width:430px; height:430px">
+      <h3>Discovery</h3><div class="sub">Exit criteria</div>
+      <div class="ci"><span class="ck"></span>Pain confirmed</div>
+      <div class="ci dup"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Budget discussed</div>
+      <div class="ci dup"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Decision maker named</div>
+    </div>
+    <div class="win crit" style="left:554px; top:64px; width:430px; height:430px">
+      <h3>Qualified</h3><div class="sub">Exit criteria</div>
+      <div class="ci dup"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Budget discussed</div>
+      <div class="ci dup"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Decision maker named</div>
+      <div class="ci"><span class="ck"></span>Timeline agreed</div>
+    </div>
+    <div class="bubble" style="left:250px; top:440px; max-width:580px">
+      <div class="who"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Claude</div>
+      2 of 3 criteria appear in both stages. Reps can pick either one.
+    </div>
   </div>
   <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
 </section>
@@ -261,27 +294,30 @@
   <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>04 / 10</div></div>
   <div class="eyebrow">02</div>
   <h1>Compare the written process with the real one.</h1>
-  <p class="body">Give Claude your SOP and 20 anonymised deal histories. It shows which steps reps skip, and where.</p>
-  <div class="card">
-    <svg width="792" height="334" viewBox="0 0 792 334">
-      <text x="0" y="40" font-family="Inter" font-weight="600" font-size="19" letter-spacing="1.5" fill="#a1a1a6">WRITTEN</text>
-      <line x1="40" y1="96" x2="752" y2="96" stroke="#1d1d1f" stroke-width="3"/>
-      <g fill="#1d1d1f">
-        <circle cx="40" cy="96" r="13"/><circle cx="182" cy="96" r="13"/><circle cx="325" cy="96" r="13"/>
-        <circle cx="467" cy="96" r="13"/><circle cx="610" cy="96" r="13"/><circle cx="752" cy="96" r="13"/>
-      </g>
-      <text x="0" y="214" font-family="Inter" font-weight="600" font-size="19" letter-spacing="1.5" fill="#a1a1a6">ACTUAL</text>
-      <line x1="40" y1="270" x2="182" y2="270" stroke="#1d1d1f" stroke-width="3"/>
-      <line x1="182" y1="270" x2="467" y2="270" stroke="#d2d2d7" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
-      <line x1="467" y1="270" x2="752" y2="270" stroke="#1d1d1f" stroke-width="3"/>
-      <path d="M182 256 C 230 170, 420 170, 467 256" fill="none" stroke="#0b5fff" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M454 246 L467 258 L472 241" fill="none" stroke="#0b5fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="40" cy="270" r="13" fill="#1d1d1f"/><circle cx="182" cy="270" r="13" fill="#1d1d1f"/>
-      <circle cx="325" cy="270" r="12" fill="#f5f5f7" stroke="#c7c7cc" stroke-width="2.5"/>
-      <circle cx="467" cy="270" r="13" fill="#1d1d1f"/><circle cx="610" cy="270" r="13" fill="#1d1d1f"/><circle cx="752" cy="270" r="13" fill="#1d1d1f"/>
-      <text x="325" y="182" font-family="Inter Display" font-weight="600" font-size="21" fill="#0b5fff" text-anchor="middle">Step 3 skipped in 14 of 20 deals</text>
-      <text x="325" y="318" font-family="Inter" font-size="18" fill="#86868b" text-anchor="middle">Illustrative</text>
-    </svg>
+  <p class="lede">Your SOP plus 20 anonymised deals shows which steps reps skip.</p>
+  <div class="art">
+    <div class="win" style="left:96px; top:64px; width:888px; height:440px">
+      <div class="bar"><i></i><i></i><i></i><span>Process map</span></div>
+      <div class="lane"><div class="lbl">Written</div>
+        <div class="chips">
+          <div class="chip2">Discover</div><div class="link"></div><div class="chip2">Qualify</div><div class="link"></div><div class="chip2">Demo</div><div class="link"></div><div class="chip2">Proposal</div><div class="link"></div><div class="chip2">Negotiate</div><div class="link"></div><div class="chip2">Close</div>
+        </div>
+      </div>
+      <div class="lane" style="padding-top:34px; position:relative"><div class="lbl">Actual</div>
+        <div class="chips" style="margin-top:64px">
+          <div class="chip2">Discover</div><div class="link"></div><div class="chip2">Qualify</div><div class="link" style="background:transparent"></div><div class="chip2 ghost">Demo</div><div class="link" style="background:transparent"></div><div class="chip2">Proposal</div><div class="link"></div><div class="chip2">Negotiate</div><div class="link"></div><div class="chip2">Close</div>
+        </div>
+        <svg style="position:absolute; left:30px; top:62px" width="830" height="90" viewBox="0 0 830 90">
+          <path d="M214 50 C 252 2, 476 2, 514 50" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M499 42 L514 53 L521 36" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="bubble" style="right:60px; top:450px; max-width:500px">
+      <div class="who"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Claude</div>
+      Demo skipped in 14 of 20 deals. Most were renewals.
+    </div>
+    <div class="ill" style="left:96px; top:534px">Illustrative</div>
   </div>
   <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
 </section>
@@ -291,16 +327,25 @@
   <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>05 / 10</div></div>
   <div class="eyebrow">03</div>
   <h1>Profile the data before you clean it.</h1>
-  <p class="body">Upload a field export. Ask for fill rates, duplicate patterns and picklist values nobody uses.</p>
-  <div class="card">
-    <div class="cardhead"><div class="label">Field fill rate</div><div style="font-size:18px;color:#a1a1a6">Illustrative</div></div>
-    <div class="bars">
-      <div class="bar"><span>Industry</span><div class="track"><div class="fill" style="width:94%"></div></div><span class="pct">94%</span></div>
-      <div class="bar"><span>Close date</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="pct">88%</span></div>
-      <div class="bar"><span>Next step</span><div class="track"><div class="fill" style="width:41%"></div></div><span class="pct">41%</span></div>
-      <div class="bar low"><span>Competitor</span><div class="track"><div class="fill" style="width:12%"></div></div><span class="pct">12%</span></div>
-      <div class="bar low"><span>Loss reason</span><div class="track"><div class="fill" style="width:9%"></div></div><span class="pct">9%</span></div>
+  <p class="lede">Fill rates, duplicates and dead picklist values from one export.</p>
+  <div class="art">
+    <div class="win" style="left:96px; top:64px; width:888px; height:610px">
+      <div class="bar"><i></i><i></i><i></i><span>Data profile · Opportunities export</span></div>
+      <div class="tiles">
+        <div class="tile"><div class="lbl">Records</div><div class="n">6,412</div></div>
+        <div class="tile hot"><div class="lbl">Duplicates</div><div class="n">214</div></div>
+        <div class="tile hot"><div class="lbl">Unused values</div><div class="n">37</div></div>
+      </div>
+      <div class="bars">
+        <div class="lbl">Field fill rate</div>
+        <div class="bar2"><span>Industry</span><div class="t"><div class="f" style="width:94%"></div></div><span class="p">94%</span></div>
+        <div class="bar2"><span>Close date</span><div class="t"><div class="f" style="width:88%"></div></div><span class="p">88%</span></div>
+        <div class="bar2"><span>Next step</span><div class="t"><div class="f" style="width:41%"></div></div><span class="p">41%</span></div>
+        <div class="bar2 lo"><span>Competitor</span><div class="t"><div class="f" style="width:12%"></div></div><span class="p">12%</span></div>
+        <div class="bar2 lo"><span>Loss reason</span><div class="t"><div class="f" style="width:9%"></div></div><span class="p">9%</span></div>
+      </div>
     </div>
+    <div class="ill" style="right:96px; top:26px">Illustrative</div>
   </div>
   <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
 </section>
@@ -310,20 +355,24 @@
   <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>06 / 10</div></div>
   <div class="eyebrow">04</div>
   <h1>Turn loss notes into a picklist.</h1>
-  <p class="body">Free-text loss reasons can't be reported on. Claude groups them into six to eight reasons your team can pick from.</p>
-  <div class="card">
-    <div class="loss">
-      <div class="notes">
-        <div class="note">"went w/ cheaper option"</div>
-        <div class="note">"budget frozen till Q3"</div>
-        <div class="note">"staying on spreadsheets for now"</div>
-      </div>
-      <div class="arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0b5fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="cats">
-        <span class="cat on">Price</span><span class="cat on">Timing</span><span class="cat on">No decision</span>
-        <span class="cat">Competitor</span><span class="cat">Product fit</span><span class="cat">Champion left</span>
+  <p class="lede">Free text becomes six to eight reasons you can report on.</p>
+  <div class="art">
+    <div class="note" style="left:70px; top:70px; transform:rotate(-4deg)"><small>Deal 1042</small>"went w/ cheaper option, maybe revisit next yr"</div>
+    <div class="note" style="left:110px; top:250px; transform:rotate(3deg)"><small>Deal 1077</small>"budget frozen till Q3"</div>
+    <div class="note" style="left:60px; top:400px; transform:rotate(-2deg)"><small>Deal 1103</small>"staying on spreadsheets for now"</div>
+    <svg style="position:absolute; left:438px; top:300px" width="70" height="40" viewBox="0 0 70 40"><path d="M4 20h56M44 6l16 14-16 14" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="win" style="left:530px; top:70px; width:500px; height:560px">
+      <div class="bar"><i></i><i></i><i></i><span>Loss reasons</span></div>
+      <div class="bars" style="gap:20px">
+        <div class="bar2 lo" style="grid-template-columns:150px 1fr 56px"><span>Price</span><div class="t"><div class="f" style="width:100%"></div></div><span class="p">31%</span></div>
+        <div class="bar2 lo" style="grid-template-columns:150px 1fr 56px"><span>Timing</span><div class="t"><div class="f" style="width:77%"></div></div><span class="p">24%</span></div>
+        <div class="bar2 lo" style="grid-template-columns:150px 1fr 56px"><span>No decision</span><div class="t"><div class="f" style="width:61%"></div></div><span class="p">19%</span></div>
+        <div class="bar2" style="grid-template-columns:150px 1fr 56px"><span>Competitor</span><div class="t"><div class="f" style="width:45%"></div></div><span class="p">14%</span></div>
+        <div class="bar2" style="grid-template-columns:150px 1fr 56px"><span>Product fit</span><div class="t"><div class="f" style="width:26%"></div></div><span class="p">8%</span></div>
+        <div class="bar2" style="grid-template-columns:150px 1fr 56px"><span>Champion left</span><div class="t"><div class="f" style="width:13%"></div></div><span class="p">4%</span></div>
       </div>
     </div>
+    <div class="ill" style="left:530px; top:650px">Illustrative</div>
   </div>
   <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
 </section>
@@ -333,11 +382,22 @@
   <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>07 / 10</div></div>
   <div class="eyebrow">05</div>
   <h1>Write validation rules in plain English.</h1>
-  <p class="body">Describe the rule. Claude drafts the formula and the error message reps will see. Your admin tests it before it goes live.</p>
-  <div class="card" style="padding:40px 44px">
-    <div class="label">You write</div>
-    <div class="say">A deal can't move to Closed Lost without a loss reason.</div>
-    <div class="code"><span class="k">AND</span>(<br>&nbsp;&nbsp;<span class="k">ISPICKVAL</span>(StageName, <span class="s">"Closed Lost"</span>),<br>&nbsp;&nbsp;<span class="k">ISBLANK</span>(<span class="k">TEXT</span>(Loss_Reason__c))<br>)<br><span class="m">Error: Pick a loss reason before closing this deal.</span></div>
+  <p class="lede">Claude drafts the formula and the error message. Your admin tests it.</p>
+  <div class="art">
+    <div class="code" style="left:500px; top:40px; width:530px">
+      <span class="m">// "No Closed Lost without a reason"</span><br>
+      <span class="k">AND</span>(<br>
+      &nbsp;&nbsp;<span class="k">ISPICKVAL</span>(StageName,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Closed Lost"</span>),<br>
+      &nbsp;&nbsp;<span class="k">ISBLANK</span>(<span class="k">TEXT</span>(Loss_Reason__c))<br>)
+    </div>
+    <div class="win form" style="left:96px; top:250px; width:540px; height:450px; z-index:3">
+      <div style="font-family:'Inter Display'; font-size:30px; font-weight:600; letter-spacing:-0.02em">Close deal</div>
+      <div class="fl">Stage</div><div class="inp">Closed Lost<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="fl">Loss reason</div><div class="inp err">Select a reason<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+      <div class="errmsg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Pick a loss reason before closing this deal.</div>
+      <div class="btns"><div class="btn">Cancel</div><div class="btn pri">Save</div></div>
+    </div>
   </div>
   <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
 </section>
@@ -347,34 +407,38 @@
   <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>08 / 10</div></div>
   <div class="eyebrow">06</div>
   <h1>Draft the requirements from workshop notes.</h1>
-  <p class="body">Get user stories, acceptance criteria and the open questions for your next stakeholder meeting.</p>
-  <div class="card">
-    <div class="doc">
+  <p class="lede">User stories, acceptance criteria and open questions, ready to review.</p>
+  <div class="art">
+    <div class="win doc" style="left:96px; top:56px; width:760px; height:610px">
       <h3>CRM change: loss reason capture</h3>
       <div class="meta">Draft 1 · from workshop notes</div>
-      <div class="sec"><div class="label">User story</div><div class="sk" style="width:92%"></div><div class="sk" style="width:64%"></div></div>
-      <div class="sec"><div class="label">Acceptance criteria</div><div class="sk" style="width:84%"></div><div class="sk" style="width:76%"></div></div>
-      <div class="sec"><div class="label">Open questions</div><div class="sk" style="width:58%"></div></div>
+      <div class="sec"><div class="lbl">User story</div><p>As a sales manager, I want every lost deal to have a reason, so I can report on why we lose.</p></div>
+      <div class="sec"><div class="lbl">Acceptance criteria</div><p>1. Loss reason is required at Closed Lost.<br>2. The picklist has six values.<br>3. Open deals are not affected.</p></div>
+      <div class="sec"><div class="lbl">Open questions</div><p class="q">Who owns the picklist? Do partners see it?</p></div>
+    </div>
+    <div class="bubble" style="right:60px; top:420px; max-width:420px">
+      <div class="who"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Claude</div>
+      2 open questions to settle in the next workshop.
     </div>
   </div>
   <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
 </section>
 
-<!-- 9 Summary -->
+<!-- 9 Checklist -->
 <section class="slide">
   <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>09 / 10</div></div>
   <div class="eyebrow">Checklist</div>
   <h1>Six places to start.</h1>
   <div class="list">
-    <div class="li"><span class="n">01</span><span>Audit stage definitions</span><span class="check"></span></div>
-    <div class="li"><span class="n">02</span><span>Compare written and real process</span><span class="check"></span></div>
-    <div class="li"><span class="n">03</span><span>Profile the data</span><span class="check"></span></div>
-    <div class="li"><span class="n">04</span><span>Turn loss notes into a picklist</span><span class="check"></span></div>
-    <div class="li"><span class="n">05</span><span>Draft validation rules</span><span class="check"></span></div>
-    <div class="li"><span class="n">06</span><span>Draft the requirements</span><span class="check"></span></div>
+    <div class="li"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span><span>Audit stage definitions</span><span class="box"></span></div>
+    <div class="li"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/></svg></span><span>Compare written and real process</span><span class="box"></span></div>
+    <div class="li"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span>Profile the data</span><span class="box"></span></div>
+    <div class="li"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><span>Turn loss notes into a picklist</span><span class="box"></span></div>
+    <div class="li"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Draft validation rules</span><span class="box"></span></div>
+    <div class="li"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span>Draft the requirements</span><span class="box"></span></div>
   </div>
   <div class="guard">
-    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0b5fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
     <div><b>Before you paste anything:</b> remove customer names, emails and deal values. Check every number Claude gives you.</div>
   </div>
   <div class="foot"><div>Shrikant Ahire</div><div class="swipe">Swipe <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
@@ -382,10 +446,24 @@
 
 <!-- 10 CTA -->
 <section class="slide cta">
-  <div class="top" style="position:absolute;left:96px;right:96px;top:88px"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>10 / 10</div></div>
-  <svg class="mark" width="72" height="88" viewBox="0 0 72 88"><path d="M8 6h56v76L36 62 8 82z" fill="none" stroke="#0b5fff" stroke-width="5" stroke-linejoin="round"/></svg>
+  <div class="top"><div class="tag"><span class="dot"></span>Claude for CRM process work</div><div>10 / 10</div></div>
   <h1>Save this for your next CRM review.</h1>
   <p class="who"><b>Shrikant Ahire</b><br>Practical Claude workflows for sales and operations.</p>
+  <div class="art">
+    <div class="mini" style="left:120px; top:120px; transform:rotate(-8deg)">
+      <div class="num">01</div><div class="t">Audit stage definitions</div>
+      <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span>
+    </div>
+    <div class="mini" style="left:660px; top:120px; transform:rotate(8deg)">
+      <div class="num">06</div><div class="t">Draft the requirements</div>
+      <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
+    </div>
+    <div class="mini" style="left:390px; top:80px; z-index:2">
+      <div class="num">04</div><div class="t">Turn loss notes into a picklist</div>
+      <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span>
+    </div>
+    <svg style="position:absolute; left:496px; top:440px; z-index:3" width="88" height="108" viewBox="0 0 72 88"><path d="M8 6h56v76L36 62 8 82z" fill="var(--accent)" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round"/></svg>
+  </div>
 </section>
 
 </body>
