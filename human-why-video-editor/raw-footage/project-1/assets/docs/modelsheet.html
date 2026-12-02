@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Display;src:url(../fonts/display.ttf)}@font-face{font-family:UI;src:url(../fonts/ui.ttf);font-weight:100 900}
+body{margin:0;background:#eef0f3}</style><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import {C,person} from '../art.js';
+await document.fonts.load('400 40px Display'); await document.fonts.load('800 40px UI');
+const ctx=document.getElementById('c').getContext('2d');
+ctx.fillStyle=C.paper;ctx.fillRect(0,0,1920,1080);
+const lab=(t,x,y,sub)=>{ctx.fillStyle=C.ink;ctx.font='700 28px UI';ctx.textAlign='center';ctx.fillText(t,x,y);if(sub){ctx.font='500 20px UI';ctx.fillStyle='#5a6475';ctx.fillText(sub,x,y+28)}};
+ctx.font='64px Display';ctx.fillStyle=C.ink;ctx.textAlign='left';ctx.fillText('MODEL SHEET · ZERODHA EXPLAINED LIKE YOU\'RE 5',60,86);
+person(ctx,'guide',200,640,0.9,{expr:'smile',arms:[[0.15,0.2],[1.3,1.4]]}); lab('THE GUIDE (narrator)',200,690,'original mascot');
+person(ctx,'guide',460,640,0.9,{expr:'smug',mouth:0.6,arms:[[0.6,1.8],[1.7,0.3]]}); lab('explaining',460,690);
+person(ctx,'teen',720,640,0.9,{expr:'neutral',headset:true}); lab('Nithin, teen',720,690,'call-centre nights');
+person(ctx,'nithin',980,640,0.9,{expr:'smile',arms:[[0.15,0.2],[0.6,1.6]]}); lab('Nithin, 2010',980,690);
+person(ctx,'nikhil',1240,640,0.9,{expr:'smile'}); lab('Nikhil',1240,690,'co-founder');
+person(ctx,'broker',1500,640,0.9,{expr:'smug'}); lab('Old-school broker',1500,690,'generic');
+person(ctx,'broker',1760,640,0.9,{expr:'shock',arms:[[1.1,1.8],[1.1,1.8]]}); lab('"Zero?!"',1760,690);
+ctx.font='500 24px UI';ctx.fillStyle='#5a6475';ctx.textAlign='left';
+ctx.fillText('Real founders are drawn as simple caricatures in the channel style. The Guide and the broker are invented characters.',60,800);
+ctx.fillText('The Guide wears a mustard scarf as a nod to your own brand colour.',60,836);
+</script>
