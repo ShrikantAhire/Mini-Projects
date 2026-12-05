@@ -1,0 +1,29 @@
+HOOK
+This post was written by 8 AI agents with one task each. A ninth, the manager, scored every part on a pass/fail checklist and sent back anything below 10/10.
+
+BODY
+Topic Scout picks the idea. Hook, Body and CTA Writers draft their parts.
+
+Voice Editor checks 10 writing rules I set, like no em dashes. Visual Creator makes the carousel.
+
+Caption & Hashtags writes the hashtags and first comment, and a Merger joins the approved parts.
+
+The Hook Writer's checklist:
+1. 210 characters or fewer
+2. A specific number or concrete claim
+3. Makes sense alone
+4. Zero writing-rule breaks
+5. Beats 3 rival hooks the manager writes
+
+One failed item and the hook goes back with that item named.
+
+Rework stops after 3 rounds. Then I see the best version and what still fails.
+
+I approve the first 5 posts myself before they go to Typefully.
+
+I built it in Claude Code. Each agent is a short instruction file, next to my custom Claude skills and morning brief. It is my latest test of AI on my own work.
+
+You can copy the structure today: one task per agent, a written pass/fail checklist for each, and a cap on rework rounds.
+
+CTA
+The next 4 posts come from this same system. What do you always check in AI output before you use it?
