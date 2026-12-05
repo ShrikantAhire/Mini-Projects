@@ -5,7 +5,7 @@ My background is market research and secondary research. In Claude with web sear
 3. Search one company or topic per query, with the current year in it.
 4. Open each page you will cite and pull the exact figure with its date.
 5. Cross-check every number behind a recommendation against a second source.
-6. Write the brief: answer first, then evidence, limits, and Sources with an as-of date.
+6. Write the brief: answer first, then the evidence table, limits, and Sources with an as-of date.
 
 Anything found in only one place gets marked unconfirmed.
 

@@ -1,4 +1,4 @@
-// Renders carousel.html to carousel.pdf (1080x1350 px per page) and previews/slide-N.png.
+// Post 05: renders carousel.html to carousel.pdf (1080x1350 px per page, 8 slides) and previews/slide-N.png.
 // Free local tools only: Playwright + Chromium.
 // Run: NODE_PATH=$(npm root -g) node render_carousel.js
 const path = require('path');

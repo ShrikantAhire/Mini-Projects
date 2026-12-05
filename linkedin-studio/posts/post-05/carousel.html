@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post 05 carousel: 6-step desk research pipeline in Claude</title>
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  /* Brand kit "Modern AI": Forest Green #10251D, Warm Off-white #F5F3EC, Lime #B7E36A,
+     Charcoal #202522, Muted Sage #8B958C, White #FFFFFF. Flat colours, no gradients. */
+  .dark  { --bg: #10251D; --card: #1A3A2E; --text: #F5F3EC; --muted: rgba(245,243,236,0.85);
+           --line: rgba(245,243,236,0.16); --accent: #B7E36A; --label: #8B958C; --foot: #8B958C;
+           --big: #B7E36A; --pip: rgba(245,243,236,0.22); }
+  .light { --bg: #F5F3EC; --card: #FFFFFF; --text: #202522; --muted: rgba(32,37,34,0.80);
+           --line: rgba(16,37,29,0.14); --accent: #10251D; --label: #10251D; --foot: #202522;
+           --big: #10251D; --pip: rgba(16,37,29,0.16); }
+  .lime  { --bg: #B7E36A; --card: #B7E36A; --text: #10251D; --muted: #202522;
+           --line: rgba(16,37,29,0.25); --accent: #10251D; --label: #10251D; --foot: #10251D; }
+  .light .accent { color: #10251D; text-decoration: underline; text-decoration-color: #B7E36A; text-decoration-thickness: 0.16em; text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #10251D; }
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+  .slide {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: var(--bg); color: var(--text); padding: 80px; page-break-after: always; break-after: page;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .footer {
+    position: absolute; left: 80px; right: 80px; bottom: 56px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 24px; font-weight: 500; color: var(--foot); letter-spacing: 0.01em;
+  }
+  .footer .brand { display: flex; align-items: center; gap: 12px; }
+  .footer .brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .eyebrow { font-size: 26px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); margin-bottom: 24px; }
+  h1, h2 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.06; }
+  h2 { font-size: 80px; }
+  .accent { color: var(--accent); }
+
+  /* Cover */
+  .cover h1 { font-size: 104px; margin-top: 150px; line-height: 1.08; }
+  .cover h1 .num { color: var(--accent); }
+  .cover .rule { width: 120px; height: 8px; background: var(--accent); border-radius: 4px; margin: 56px 0 44px; }
+  .cover .sub { font-size: 40px; font-weight: 500; line-height: 1.35; color: var(--text); }
+  .cover .pips { display: flex; gap: 16px; align-items: center; margin-top: auto; margin-bottom: 150px; }
+  .cover .pip { width: 64px; height: 64px; border-radius: 50%; border: 4px solid var(--text); color: var(--text); font-size: 30px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .cover .pip.last { border-color: var(--accent); background: var(--accent); color: #10251D; }
+  .cover .byline { position: absolute; left: 80px; bottom: 120px; font-size: 30px; font-weight: 600; }
+  .cover .swipe { position: absolute; right: 80px; bottom: 120px; font-size: 26px; font-weight: 600; color: var(--accent); }
+
+  /* Step slides */
+  .progress { display: flex; gap: 12px; margin-bottom: 64px; }
+  .progress span { flex: 1; height: 10px; border-radius: 5px; background: var(--pip); }
+  .progress span.on { background: var(--big); }
+  .bignum { font-size: 260px; font-weight: 800; line-height: 0.8; letter-spacing: -0.04em; color: var(--big); margin: 8px 0 56px -8px; }
+  .detail { font-size: 36px; font-weight: 500; line-height: 1.4; color: var(--muted); margin-top: 36px; max-width: 900px; }
+  .callout { margin-top: 56px; padding: 40px 44px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; display: flex; gap: 32px; }
+  .callout .bar { flex: none; width: 8px; background: var(--accent); border-radius: 4px; }
+  .light .callout .bar { background: #B7E36A; }
+  .callout small { display: block; font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--label); margin-bottom: 14px; }
+  .dark .callout small { color: var(--accent); }
+  .callout p { font-size: 40px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .vs { margin-top: 48px; display: flex; flex-direction: column; gap: 18px; }
+  .vs .row { display: flex; align-items: center; gap: 28px; padding: 30px 36px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); }
+  .vs .row.good { border: 4px solid #10251D; }
+  .vs .tag { flex: none; width: 128px; font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .vs .q { font-size: 36px; font-weight: 700; line-height: 1.25; }
+  .vs .row.weak .q { font-weight: 500; color: var(--muted); }
+  .order { margin-top: 44px; display: flex; flex-direction: column; gap: 14px; }
+  .order .row { display: flex; align-items: center; gap: 28px; padding: 26px 34px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); font-size: 36px; font-weight: 700; }
+  .order .row .k { flex: none; width: 60px; height: 60px; border-radius: 50%; background: #B7E36A; color: #10251D; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .order .row em { font-style: normal; font-weight: 500; color: var(--muted); }
+
+  /* CTA */
+  .close .checks { list-style: none; display: flex; flex-direction: column; gap: 18px; margin-top: 8px; }
+  .close .checks li { display: flex; align-items: center; gap: 28px; font-size: 34px; font-weight: 600; line-height: 1.3; }
+  .cb { flex: none; width: 52px; height: 52px; border-radius: 12px; background: #10251D; display: flex; align-items: center; justify-content: center; }
+  .cb svg { width: 30px; height: 30px; }
+  .close .rule { width: 120px; height: 8px; background: #10251D; border-radius: 4px; margin: 72px 0 64px; }
+  .close h2 { font-size: 76px; line-height: 1.18; }
+  .close h2 .hl { background: #10251D; color: #B7E36A; padding: 0 14px; border-radius: 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .close .sig { margin-top: auto; margin-bottom: 110px; font-size: 32px; font-weight: 600; }
+  .close .sig .sep { padding: 0 14px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="slide dark cover">
+  <div class="eyebrow">Desk research</div>
+  <h1><span class="num">6 steps.</span><br>Every claim links to a page I opened.</h1>
+  <div class="rule"></div>
+  <p class="sub">My desk research pipeline in Claude</p>
+  <div class="pips">
+    <div class="pip">1</div><div class="pip">2</div><div class="pip">3</div>
+    <div class="pip">4</div><div class="pip">5</div><div class="pip last">6</div>
+  </div>
+  <div class="byline">Shrikant Ahire</div>
+  <div class="swipe">Swipe &rarr;</div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>1/8</span></div>
+</section>
+
+<!-- 2. Step 1 -->
+<section class="slide light">
+  <div class="progress"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="eyebrow">Step 1 of 6</div>
+  <div class="bignum">1</div>
+  <h2>Frame the question</h2>
+  <p class="detail">Write the decision it supports, the audience and the date it is needed.</p>
+  <div class="vs">
+    <div class="row good"><span class="tag">Write</span><span class="q">"Which accounts should we target next quarter?"</span></div>
+    <div class="row weak"><span class="tag">Not</span><span class="q">"Research the market"</span></div>
+  </div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>2/8</span></div>
+</section>
+
+<!-- 3. Step 2 -->
+<section class="slide dark">
+  <div class="progress"><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span></div>
+  <div class="eyebrow">Step 2 of 6</div>
+  <div class="bignum">2</div>
+  <h2>Check internal data <span class="accent">first</span></h2>
+  <p class="detail">Search CRM exports, Drive and Notion before the web.</p>
+  <div class="callout"><div class="bar"></div><div><small>Why</small><p>Company data answers most targeting questions faster than public sources.</p></div></div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>3/8</span></div>
+</section>
+
+<!-- 4. Step 3 -->
+<section class="slide light">
+  <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+  <div class="eyebrow">Step 3 of 6</div>
+  <div class="bignum">3</div>
+  <h2>Search in <span class="accent">separate queries</span></h2>
+  <p class="detail">One company, competitor or topic per query, with the current year in it.</p>
+  <div class="callout"><div class="bar"></div><div><small>Prefer original sources</small><p>Company sites, filings and government pages over aggregators.</p></div></div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>4/8</span></div>
+</section>
+
+<!-- 5. Step 4 -->
+<section class="slide dark">
+  <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+  <div class="eyebrow">Step 4 of 6</div>
+  <div class="bignum">4</div>
+  <h2>Open and extract</h2>
+  <p class="detail">Open each page you will cite and pull the exact figure with its date.</p>
+  <div class="callout"><div class="bar"></div><div><small>The rule</small><p>A search snippet is <span class="accent">never a source.</span></p></div></div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>5/8</span></div>
+</section>
+
+<!-- 6. Step 5 -->
+<section class="slide light">
+  <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+  <div class="eyebrow">Step 5 of 6</div>
+  <div class="bignum">5</div>
+  <h2>Cross-check</h2>
+  <p class="detail">Confirm every number behind a recommendation against a second source.</p>
+  <div class="callout"><div class="bar"></div><div><small>The rule</small><p>Found in only one place? Mark it <span class="accent">unconfirmed.</span></p></div></div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>6/8</span></div>
+</section>
+
+<!-- 7. Step 6 -->
+<section class="slide dark">
+  <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+  <div class="eyebrow">Step 6 of 6</div>
+  <div class="bignum">6</div>
+  <h2>Write the brief</h2>
+  <div class="order">
+    <div class="row"><span class="k">1</span>The answer</div>
+    <div class="row"><span class="k">2</span>The evidence table</div>
+    <div class="row"><span class="k">3</span>Limits</div>
+    <div class="row"><span class="k">4</span><span>Sources <em>with an as-of date</em></span></div>
+  </div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>7/8</span></div>
+</section>
+
+<!-- 8. CTA -->
+<section class="slide lime close">
+  <div class="eyebrow">Before you share</div>
+  <ul class="checks">
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#B7E36A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Every figure has a link</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#B7E36A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Every assumption is labelled</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#B7E36A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>The recommendation traces to the evidence table</li>
+  </ul>
+  <div class="rule"></div>
+  <h2>Which of these <span class="hl">6 steps</span> do you skip most when a research deadline is close?</h2>
+  <div class="sig">Shrikant Ahire<span class="sep">|</span>AI with Shrikant</div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>8/8</span></div>
+</section>
+
+</body>
+</html>
