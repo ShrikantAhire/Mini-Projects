@@ -24,3 +24,4 @@ CTA: 1 rework (awkward question). Caption: 1 manager fix (slot clash). Visual: 1
 
 ## Brand palette correction (5 Dec)
 Shrikant flagged that the carousel did not use his brand kit. The manager had invented a placeholder palette (navy/mustard/teal) because no kit was in the repo. Fix: brand kit saved in workflow.md (Forest Green #10251D, Warm Off-white #F5F3EC, Lime #B7E36A, Charcoal #202522, Muted Sage #8B958C, White). Visual Creator rework round 3: alternate green and off-white slides, lime CTA slide.
+| 6 | Visual Creator | 3 | 10/10 | Rebuilt in brand kit: green/off-white alternating, lime CTA slide, body contrast 7.6:1 or better. Highlight on off-white slides = forest green text + lime underline (Shrikant to confirm). |

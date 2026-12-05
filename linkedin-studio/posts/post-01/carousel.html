@@ -5,33 +5,41 @@
 <title>Post 01 carousel: 8 AI agents wrote this post</title>
 <style>
   @page { size: 1080px 1350px; margin: 0; }
-  :root {
-    --bg: #0F1B2D; --card: #17263D; --text: #F4F1EA;
-    --muted: rgba(244,241,234,0.72); --line: rgba(244,241,234,0.14);
-    --accent: #F2B33D; --teal: #4FB3BF;
-  }
+  /* Brand kit "Modern AI": Forest Green #10251D, Warm Off-white #F5F3EC, Lime #B7E36A,
+     Charcoal #202522, Muted Sage #8B958C, White #FFFFFF. Flat colours, no gradients. */
+  .dark  { --bg: #10251D; --card: #1A3A2E; --text: #F5F3EC; --muted: rgba(245,243,236,0.85);
+           --line: rgba(245,243,236,0.16); --accent: #B7E36A; --label: #8B958C; --foot: #8B958C;
+           --mark: #B7E36A; --on-mark: #10251D; --plain: #F5F3EC; }
+  .light { --bg: #F5F3EC; --card: #FFFFFF; --text: #202522; --muted: rgba(32,37,34,0.80);
+           --line: rgba(16,37,29,0.14); --accent: #10251D; --label: #10251D; --foot: #202522;
+           --mark: #10251D; --on-mark: #F5F3EC; --plain: #202522; }
+  .lime  { --bg: #B7E36A; --card: #B7E36A; --text: #10251D; --muted: #202522;
+           --line: rgba(16,37,29,0.25); --accent: #10251D; --label: #10251D; --foot: #10251D;
+           --mark: #10251D; --on-mark: #B7E36A; --plain: #10251D; }
+  .light .accent { color: #10251D; text-decoration: underline; text-decoration-color: #B7E36A; text-decoration-thickness: 0.16em; text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+  .light .cb { background: #10251D; border-color: #10251D; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); }
-  body { font-family: 'Inter', sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+  html, body { background: #10251D; }
+  body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
   .slide {
     position: relative; width: 1080px; height: 1350px; overflow: hidden;
-    background: var(--bg); padding: 80px; page-break-after: always; break-after: page;
+    background: var(--bg); color: var(--text); padding: 80px; page-break-after: always; break-after: page;
     display: flex; flex-direction: column;
   }
   .slide:last-child { page-break-after: auto; break-after: auto; }
   .footer {
     position: absolute; left: 80px; right: 80px; bottom: 56px;
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 24px; font-weight: 500; color: var(--muted); letter-spacing: 0.01em;
+    font-size: 24px; font-weight: 500; color: var(--foot); letter-spacing: 0.01em;
   }
   .footer .brand { display: flex; align-items: center; gap: 12px; }
   .footer .brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-  .eyebrow { font-size: 26px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 24px; }
+  .eyebrow { font-size: 26px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); margin-bottom: 24px; }
   h1, h2 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.06; }
   h2 { font-size: 72px; }
   .sub { font-size: 32px; font-weight: 500; line-height: 1.4; color: var(--muted); margin-top: 24px; }
   .accent { color: var(--accent); }
-  .teal { color: var(--teal); }
+  .teal { color: var(--plain); }
 
   /* Slide 1 */
   .cover h1 { font-size: 112px; margin-top: 160px; }
@@ -39,7 +47,7 @@
   .cover .rule { width: 120px; height: 8px; background: var(--accent); border-radius: 4px; margin: 56px 0 48px; }
   .cover .sub { font-size: 40px; color: var(--text); max-width: 860px; }
   .cover .dots { display: flex; gap: 22px; align-items: center; margin-top: auto; margin-bottom: 140px; }
-  .cover .dot { width: 30px; height: 30px; border-radius: 50%; background: var(--teal); }
+  .cover .dot { width: 30px; height: 30px; border-radius: 50%; background: var(--plain); }
   .cover .ring { width: 46px; height: 46px; border-radius: 50%; border: 6px solid var(--accent); margin-left: 18px; }
   .cover .dotlabel { font-size: 28px; font-weight: 500; color: var(--muted); margin-left: 18px; }
   .cover .byline { position: absolute; left: 80px; bottom: 120px; font-size: 30px; font-weight: 600; }
@@ -48,14 +56,14 @@
   /* Slide 2 */
   .grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 22px; margin-top: 48px; flex: 1; min-height: 0; margin-bottom: 90px; }
   .agent { position: relative; min-height: 0; background: var(--card); border-radius: 22px; padding: 24px 32px; border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; }
-  .agent .n { position: absolute; top: 24px; right: 28px; font-size: 24px; font-weight: 700; color: var(--teal); letter-spacing: 0.06em; }
+  .agent .n { position: absolute; top: 24px; right: 28px; font-size: 24px; font-weight: 700; color: var(--label); letter-spacing: 0.06em; }
   .agent .name { font-size: 38px; font-weight: 700; padding-right: 44px; letter-spacing: -0.01em; }
   .agent .task { font-size: 31px; font-weight: 500; color: var(--muted); margin-top: 8px; line-height: 1.3; }
 
   /* Slide 3 */
   .flow { position: relative; margin-top: 60px; height: 860px; }
   .box { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 32px 36px; font-size: 36px; font-weight: 600; line-height: 1.3; }
-  .box small { display: block; font-size: 24px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+  .box small { display: block; font-size: 24px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--label); margin-bottom: 8px; }
   .decision { position: absolute; border: 5px solid var(--accent); border-radius: 999px; font-size: 60px; font-weight: 800; color: var(--accent); display: flex; align-items: center; justify-content: center; background: var(--bg); }
   .tag { position: absolute; font-size: 32px; font-weight: 700; }
   .flow svg { position: absolute; inset: 0; overflow: visible; }
@@ -63,14 +71,14 @@
   /* Slide 4 */
   .checks { list-style: none; margin-top: 52px; display: flex; flex-direction: column; gap: 18px; }
   .checks li { display: flex; align-items: center; gap: 30px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px 34px; font-size: 34px; font-weight: 600; }
-  .cb { flex: none; width: 52px; height: 52px; border-radius: 12px; border: 4px solid var(--teal); display: flex; align-items: center; justify-content: center; }
+  .cb { flex: none; width: 52px; height: 52px; border-radius: 12px; border: 4px solid var(--label); display: flex; align-items: center; justify-content: center; }
   .cb svg { width: 30px; height: 30px; }
   .note { margin-top: 40px; padding-left: 28px; border-left: 6px solid var(--accent); font-size: 32px; font-weight: 500; line-height: 1.4; }
 
   /* Slide 5 */
   .rounds { display: flex; align-items: center; gap: 18px; margin-top: 64px; }
   .round { flex: 1; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 34px 0 30px; font-size: 64px; line-height: 1; font-weight: 700; }
-  .round span { display: block; font-size: 22px; line-height: 1.2; margin-bottom: 14px !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+  .round span { display: block; font-size: 22px; line-height: 1.2; margin-bottom: 14px !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--label); margin-bottom: 6px; }
   .round.stop { border: 4px solid var(--accent); }
   .arrow { font-size: 36px; color: var(--muted); font-weight: 700; }
   .result { margin-top: 56px; font-size: 44px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
@@ -82,21 +90,23 @@
   /* Slide 6 */
   .steps { margin-top: 72px; display: flex; flex-direction: column; gap: 30px; }
   .step { display: flex; align-items: center; gap: 36px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 54px 44px; }
-  .step .k { flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 46px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .step .k { flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--mark); color: var(--on-mark); font-size: 46px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
   .step p { font-size: 37px; white-space: nowrap; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 
   /* Slide 7 */
-  .close h2 { font-size: 88px; margin-top: 150px; line-height: 1.08; }
+  .close h2 { font-size: 88px; margin-top: 150px; line-height: 1.2; }
   .close .rule { width: 120px; height: 8px; background: var(--accent); border-radius: 4px; margin: 64px 0 44px; }
   .close .sub { font-size: 38px; color: var(--text); }
   .close .sig { margin-top: auto; margin-bottom: 110px; font-size: 32px; font-weight: 600; }
   .close .sig .sep { color: var(--accent); padding: 0 14px; }
+  .close h2 .accent { background: #10251D; color: #B7E36A; padding: 0 14px; border-radius: 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .close .sub { color: #202522; }
 </style>
 </head>
 <body>
 
 <!-- 1. Cover -->
-<section class="slide cover">
+<section class="slide dark cover">
   <div class="eyebrow">Build in public</div>
   <h1><span class="num">8</span> AI agents<br>wrote this post.</h1>
   <div class="rule"></div>
@@ -113,7 +123,7 @@
 </section>
 
 <!-- 2. The team -->
-<section class="slide">
+<section class="slide light">
   <div class="eyebrow">The team</div>
   <h2>8 agents. <span class="accent">One task each.</span></h2>
   <div class="grid">
@@ -130,50 +140,50 @@
 </section>
 
 <!-- 3. The manager -->
-<section class="slide">
+<section class="slide dark">
   <div class="eyebrow">The manager</div>
   <h2>Anything below 10/10<br><span class="accent">goes back.</span></h2>
   <div class="flow">
     <svg width="920" height="860" viewBox="0 0 920 860">
       <defs>
-        <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" refX="26" refY="13" orient="auto"><path d="M0,0 L26,13 L0,26 z" fill="#F4F1EA" fill-opacity="0.6"/></marker>
-        <marker id="am" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" refX="26" refY="13" orient="auto"><path d="M0,0 L26,13 L0,26 z" fill="#F2B33D"/></marker>
-        <marker id="at" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" refX="26" refY="13" orient="auto"><path d="M0,0 L26,13 L0,26 z" fill="#4FB3BF"/></marker>
+        <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" refX="26" refY="13" orient="auto"><path d="M0,0 L26,13 L0,26 z" fill="#F5F3EC" fill-opacity="0.6"/></marker>
+        <marker id="am" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" refX="26" refY="13" orient="auto"><path d="M0,0 L26,13 L0,26 z" fill="#B7E36A"/></marker>
+        <marker id="at" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" refX="26" refY="13" orient="auto"><path d="M0,0 L26,13 L0,26 z" fill="#F5F3EC"/></marker>
       </defs>
-      <line x1="270" y1="130" x2="270" y2="208" stroke="#F4F1EA" stroke-opacity="0.6" stroke-width="5" marker-end="url(#ah)"/>
-      <line x1="270" y1="410" x2="270" y2="488" stroke="#F4F1EA" stroke-opacity="0.6" stroke-width="5" marker-end="url(#ah)"/>
-      <line x1="270" y1="640" x2="270" y2="728" stroke="#4FB3BF" stroke-width="6" marker-end="url(#at)"/>
-      <line x1="462" y1="565" x2="578" y2="565" stroke="#F2B33D" stroke-width="6" marker-end="url(#am)"/>
-      <path d="M 750 468 L 750 65 L 542 65" fill="none" stroke="#F2B33D" stroke-width="6" stroke-dasharray="16 12" marker-end="url(#am)"/>
+      <line x1="270" y1="130" x2="270" y2="208" stroke="#F5F3EC" stroke-opacity="0.6" stroke-width="5" marker-end="url(#ah)"/>
+      <line x1="270" y1="410" x2="270" y2="488" stroke="#F5F3EC" stroke-opacity="0.6" stroke-width="5" marker-end="url(#ah)"/>
+      <line x1="270" y1="640" x2="270" y2="728" stroke="#F5F3EC" stroke-width="6" marker-end="url(#at)"/>
+      <line x1="462" y1="565" x2="578" y2="565" stroke="#B7E36A" stroke-width="6" marker-end="url(#am)"/>
+      <path d="M 750 468 L 750 65 L 542 65" fill="none" stroke="#B7E36A" stroke-width="6" stroke-dasharray="16 12" marker-end="url(#am)"/>
     </svg>
     <div class="box" style="left:0; top:0; width:540px; height:130px; display:flex; align-items:center;">Agent output</div>
     <div class="box" style="left:0; top:210px; width:540px; height:200px;"><small>Manager</small>Scores it on a pass/fail checklist</div>
     <div class="decision" style="left:80px; top:490px; width:380px; height:150px;">10/10?</div>
     <div class="tag teal" style="left:298px; top:662px;">Yes</div>
-    <div class="box" style="left:0; top:730px; width:540px; height:130px; display:flex; align-items:center; border:3px solid #4FB3BF;">Next agent</div>
+    <div class="box" style="left:0; top:730px; width:540px; height:130px; display:flex; align-items:center; border:3px solid #F5F3EC;">Next agent</div>
     <div class="tag accent" style="left:488px; top:512px;">No</div>
-    <div class="box" style="left:580px; top:470px; width:340px; border:3px solid #F2B33D;"><small style="color:#F2B33D">Sent back</small>with the failed item named</div>
+    <div class="box" style="left:580px; top:470px; width:340px; border:3px solid #B7E36A;"><small style="color:#B7E36A">Sent back</small>with the failed item named</div>
   </div>
   <div class="footer"><span class="brand">AI with Shrikant</span><span>3/7</span></div>
 </section>
 
 <!-- 4. Hook Writer checklist -->
-<section class="slide">
+<section class="slide light">
   <div class="eyebrow">Example checklist</div>
   <h2>The Hook Writer’s checklist</h2>
   <ul class="checks">
-    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4FB3BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>210 characters or fewer</li>
-    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4FB3BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A specific number or concrete claim</li>
-    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4FB3BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Makes sense alone</li>
-    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4FB3BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Zero writing-rule breaks</li>
-    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4FB3BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Beats 3 rival hooks the manager writes</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#F5F3EC" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>210 characters or fewer</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#F5F3EC" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A specific number or concrete claim</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#F5F3EC" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Makes sense alone</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#F5F3EC" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Zero writing-rule breaks</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#F5F3EC" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Beats 3 rival hooks the manager writes</li>
   </ul>
   <p class="note">One failed item and the hook goes back with <span class="accent">that item named.</span></p>
   <div class="footer"><span class="brand">AI with Shrikant</span><span>4/7</span></div>
 </section>
 
 <!-- 5. Rework cap -->
-<section class="slide">
+<section class="slide dark">
   <div class="eyebrow">The limit</div>
   <h2>Rework stops after<br><span class="accent">3 rounds.</span></h2>
   <div class="rounds">
@@ -192,7 +202,7 @@
 </section>
 
 <!-- 6. Copy the structure -->
-<section class="slide">
+<section class="slide light">
   <div class="eyebrow">Your turn</div>
   <h2>Copy the structure</h2>
   <p class="sub">You can copy it today.</p>
@@ -205,7 +215,7 @@
 </section>
 
 <!-- 7. Closing -->
-<section class="slide close">
+<section class="slide lime close">
   <div class="eyebrow">Your answer</div>
   <h2>What do you always check in <span class="accent">AI output</span> before you use it?</h2>
   <div class="rule"></div>
