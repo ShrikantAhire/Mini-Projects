@@ -13,3 +13,5 @@
 | 7 | Caption & Hashtags | 1 | 9/10 | First comment repeated the output sections already in the post. |
 | 7 | Caption & Hashtags | 2 (manager fix) | 10/10 | Comment rewritten as a paste-ready starting instruction built only from brief facts (not presented as his exact prompt). |
 | 6 | Visual Creator | 1 | 10/10 | MP4 H.264 1080x1350, 32 s, 0.84 MB, no audio. 5 scenes checked on previews. Short video lines ("Scan Gmail: last 24 hours", "Actions come only after a few weeks of clean runs.") keep the post's facts. Brief sections use placeholder bars, no invented content. |
+| 8 | Merger | 1 | 10/10 | post.md text identical to final-text.txt (script check). 1,121 chars, no em dashes. |
+| M | Manager final review | 1 | 10/10 | Hook, 3 steps, read-only rule, video and CTA tell one story. Ready for Shrikant. |
