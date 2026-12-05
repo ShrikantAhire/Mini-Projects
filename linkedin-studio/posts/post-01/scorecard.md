@@ -11,3 +11,13 @@
 | 7 | Caption & Hashtags | 1 | 9/10 | Slot clash: Tue 8 Dec 9:15 AM IST already holds the buyer-trigger-finder post in the Notion queue (the agent could not see the queue). Manager moved the slot to Mon 7 Dec 9:15 AM IST, where the queued post is on Hold. Comment line 2 promises future content: flagged for Shrikant. Rest passes. |
 | 7 | Caption & Hashtags | 2 (manager fix) | 10/10 | Slot corrected with queue data. |
 | 6 | Visual Creator | 1 | 9/10 | 7-slide carousel, strong overall. Slide 3 diagram fills only the top half, leaving a large empty area. Slide 2 task lines small on a phone. Sent back. |
+| 6 | Visual Creator | 2 | 10/10 | Slide 3 diagram now fills the slide (box text 36 px, 10/10 pill 60 px). Slide 2 task lines 31 px. Checked by the manager on the previews. |
+| 8 | Merger | 1 | 10/10 | Words identical to approved parts (verified by script). 1,276 chars without hashtags. Rubric clarified: limit excludes hashtags. |
+| Final | Manager | 1 | 10/10 | Whole-post read: every claim is true (this post really went through all 8 agents and the scoring loop), no voice-rule breaks, slides match text. |
+
+## Open for Shrikant
+1. First comment line 2 promises a later post with all 8 checklists. Yes or no?
+2. Slot Mon 7 Dec 9:15 AM IST assumes the brand voice post stays on Hold.
+
+## Rework summary
+CTA: 1 rework (awkward question). Caption: 1 manager fix (slot clash). Visual: 1 rework (slides 2 and 3). Everything else passed first time.

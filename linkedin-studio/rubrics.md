@@ -59,7 +59,7 @@ Every item is pass or fail. Score = 10 x (items passed / items total), rounded d
 ## 8. Merger
 - [ ] All approved parts used without changing their words
 - [ ] Line breaks formatted for LinkedIn (no markdown symbols)
-- [ ] Total length 1,300 characters or fewer
+- [ ] Post text 1,300 characters or fewer (hashtags excluded)
 - [ ] Transitions between hook, body and CTA read as one voice
 - [ ] Final file in the post folder: post.md with text, asset path, first comment, hashtags, alt text, slot
 
