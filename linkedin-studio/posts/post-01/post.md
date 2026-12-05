@@ -41,13 +41,7 @@ What do you always check in AI output before you use it?
 
 ## FIRST COMMENT
 
-Line 1:
 The 10 writing rules my Voice Editor checks: no insight framing, no tee-ups before a point, no sentences opening with "Honestly", no fake question-and-answer splits, no reframes, no setup openers, no buzzwords, no filler after a claim, no three short sentences starting the same way, and no em dashes or emojis.
-
-Line 2:
-I'll share the full pass/fail checklists for all 8 agents in a later post.
-
-Note (not part of the comment): line 2 needs Shrikant's yes before it is posted. If he says no, post line 1 only.
 
 ## HASHTAGS
 

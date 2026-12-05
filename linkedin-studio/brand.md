@@ -43,3 +43,7 @@ Test: if a sentence only builds anticipation for the next one, cut it.
 
 ## Facts rule
 Never invent numbers, client results, time saved or follower growth. Use only facts in this file or in the brief. If a number would help and is not known, write [NUMBER?] and the manager asks Shrikant.
+
+## Shrikant's edits so far (agents: follow these)
+- Highlights on off-white slides: forest green text with a lime underline. (Post 1)
+- First comments: no promises of future content. (Post 1)
