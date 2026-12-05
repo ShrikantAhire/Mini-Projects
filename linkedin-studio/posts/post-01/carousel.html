@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post 01 carousel: 8 AI agents wrote this post</title>
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  :root {
+    --bg: #0F1B2D; --card: #17263D; --text: #F4F1EA;
+    --muted: rgba(244,241,234,0.72); --line: rgba(244,241,234,0.14);
+    --accent: #F2B33D; --teal: #4FB3BF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body { font-family: 'Inter', sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+  .slide {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: var(--bg); padding: 80px; page-break-after: always; break-after: page;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .footer {
+    position: absolute; left: 80px; right: 80px; bottom: 56px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 24px; font-weight: 500; color: var(--muted); letter-spacing: 0.01em;
+  }
+  .footer .brand { display: flex; align-items: center; gap: 12px; }
+  .footer .brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .eyebrow { font-size: 26px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 24px; }
+  h1, h2 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.06; }
+  h2 { font-size: 72px; }
+  .sub { font-size: 32px; font-weight: 500; line-height: 1.4; color: var(--muted); margin-top: 24px; }
+  .accent { color: var(--accent); }
+  .teal { color: var(--teal); }
+
+  /* Slide 1 */
+  .cover h1 { font-size: 112px; margin-top: 160px; }
+  .cover h1 .num { color: var(--accent); }
+  .cover .rule { width: 120px; height: 8px; background: var(--accent); border-radius: 4px; margin: 56px 0 48px; }
+  .cover .sub { font-size: 40px; color: var(--text); max-width: 860px; }
+  .cover .dots { display: flex; gap: 22px; align-items: center; margin-top: auto; margin-bottom: 140px; }
+  .cover .dot { width: 30px; height: 30px; border-radius: 50%; background: var(--teal); }
+  .cover .ring { width: 46px; height: 46px; border-radius: 50%; border: 6px solid var(--accent); margin-left: 18px; }
+  .cover .dotlabel { font-size: 28px; font-weight: 500; color: var(--muted); margin-left: 18px; }
+  .cover .byline { position: absolute; left: 80px; bottom: 120px; font-size: 30px; font-weight: 600; }
+  .cover .swipe { position: absolute; right: 80px; bottom: 120px; font-size: 26px; font-weight: 600; color: var(--accent); }
+
+  /* Slide 2 */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; }
+  .agent { background: var(--card); border-radius: 22px; padding: 30px 32px; min-height: 178px; border: 1px solid var(--line); }
+  .agent .n { font-size: 24px; font-weight: 700; color: var(--teal); letter-spacing: 0.06em; }
+  .agent .name { font-size: 36px; font-weight: 700; margin-top: 10px; letter-spacing: -0.01em; }
+  .agent .task { font-size: 30px; font-weight: 500; color: var(--muted); margin-top: 8px; line-height: 1.3; }
+
+  /* Slide 3 */
+  .flow { position: relative; margin-top: 64px; height: 760px; }
+  .box { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 30px 34px; font-size: 32px; font-weight: 600; line-height: 1.3; }
+  .box small { display: block; font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+  .decision { position: absolute; border: 5px solid var(--accent); border-radius: 999px; font-size: 44px; font-weight: 800; color: var(--accent); display: flex; align-items: center; justify-content: center; background: var(--bg); }
+  .tag { position: absolute; font-size: 28px; font-weight: 700; }
+  .flow svg { position: absolute; inset: 0; overflow: visible; }
+
+  /* Slide 4 */
+  .checks { list-style: none; margin-top: 52px; display: flex; flex-direction: column; gap: 18px; }
+  .checks li { display: flex; align-items: center; gap: 30px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px 34px; font-size: 34px; font-weight: 600; }
+  .cb { flex: none; width: 52px; height: 52px; border-radius: 12px; border: 4px solid var(--teal); display: flex; align-items: center; justify-content: center; }
+  .cb svg { width: 30px; height: 30px; }
+  .note { margin-top: 40px; padding-left: 28px; border-left: 6px solid var(--accent); font-size: 32px; font-weight: 500; line-height: 1.4; }
+
+  /* Slide 5 */
+  .rounds { display: flex; align-items: center; gap: 18px; margin-top: 64px; }
+  .round { flex: 1; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 34px 0 30px; font-size: 64px; line-height: 1; font-weight: 700; }
+  .round span { display: block; font-size: 22px; line-height: 1.2; margin-bottom: 14px !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+  .round.stop { border: 4px solid var(--accent); }
+  .arrow { font-size: 36px; color: var(--muted); font-weight: 700; }
+  .result { margin-top: 56px; font-size: 44px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
+  .human { margin-top: 72px; background: var(--card); border-radius: 24px; padding: 40px 44px; border: 1px solid var(--line); display: flex; gap: 32px; align-items: flex-start; }
+  .human .bar { flex: none; width: 8px; align-self: stretch; background: var(--accent); border-radius: 4px; }
+  .human p { font-size: 36px; font-weight: 600; line-height: 1.35; }
+  .human small { display: block; font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+
+  /* Slide 6 */
+  .steps { margin-top: 72px; display: flex; flex-direction: column; gap: 30px; }
+  .step { display: flex; align-items: center; gap: 36px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 54px 44px; }
+  .step .k { flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 46px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .step p { font-size: 37px; white-space: nowrap; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+
+  /* Slide 7 */
+  .close h2 { font-size: 88px; margin-top: 150px; line-height: 1.08; }
+  .close .rule { width: 120px; height: 8px; background: var(--accent); border-radius: 4px; margin: 64px 0 44px; }
+  .close .sub { font-size: 38px; color: var(--text); }
+  .close .sig { margin-top: auto; margin-bottom: 110px; font-size: 32px; font-weight: 600; }
+  .close .sig .sep { color: var(--accent); padding: 0 14px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="slide cover">
+  <div class="eyebrow">Build in public</div>
+  <h1><span class="num">8</span> AI agents<br>wrote this post.</h1>
+  <div class="rule"></div>
+  <p class="sub">A manager agent sent back<br>anything below 10/10.</p>
+  <div class="dots">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="ring"></div>
+    <div class="dotlabel">8 agents + the manager</div>
+  </div>
+  <div class="byline">Shrikant Ahire</div>
+  <div class="swipe">Swipe &rarr;</div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>1/7</span></div>
+</section>
+
+<!-- 2. The team -->
+<section class="slide">
+  <div class="eyebrow">The team</div>
+  <h2>8 agents. <span class="accent">One task each.</span></h2>
+  <div class="grid">
+    <div class="agent"><div class="n">01</div><div class="name">Topic Scout</div><div class="task">Picks the idea</div></div>
+    <div class="agent"><div class="n">02</div><div class="name">Hook Writer</div><div class="task">Drafts the hook</div></div>
+    <div class="agent"><div class="n">03</div><div class="name">Body Writer</div><div class="task">Drafts the body</div></div>
+    <div class="agent"><div class="n">04</div><div class="name">CTA Writer</div><div class="task">Drafts the CTA</div></div>
+    <div class="agent"><div class="n">05</div><div class="name">Voice Editor</div><div class="task">Checks 10 writing rules</div></div>
+    <div class="agent"><div class="n">06</div><div class="name">Visual Creator</div><div class="task">Makes the carousel</div></div>
+    <div class="agent"><div class="n">07</div><div class="name">Caption &amp; Hashtags</div><div class="task">Hashtags and first comment</div></div>
+    <div class="agent"><div class="n">08</div><div class="name">Merger</div><div class="task">Joins the approved parts</div></div>
+  </div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>2/7</span></div>
+</section>
+
+<!-- 3. The manager -->
+<section class="slide">
+  <div class="eyebrow">The manager</div>
+  <h2>Anything below 10/10<br><span class="accent">goes back.</span></h2>
+  <div class="flow">
+    <svg width="920" height="760" viewBox="0 0 920 760">
+      <defs>
+        <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="22" refY="11" orient="auto"><path d="M0,0 L22,11 L0,22 z" fill="#F4F1EA" fill-opacity="0.6"/></marker>
+        <marker id="am" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="22" refY="11" orient="auto"><path d="M0,0 L22,11 L0,22 z" fill="#F2B33D"/></marker>
+        <marker id="at" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="22" refY="11" orient="auto"><path d="M0,0 L22,11 L0,22 z" fill="#4FB3BF"/></marker>
+      </defs>
+      <line x1="250" y1="110" x2="250" y2="178" stroke="#F4F1EA" stroke-opacity="0.6" stroke-width="4" marker-end="url(#ah)"/>
+      <line x1="250" y1="354" x2="250" y2="422" stroke="#F4F1EA" stroke-opacity="0.6" stroke-width="4" marker-end="url(#ah)"/>
+      <line x1="250" y1="546" x2="250" y2="632" stroke="#4FB3BF" stroke-width="5" marker-end="url(#at)"/>
+      <line x1="422" y1="485" x2="598" y2="485" stroke="#F2B33D" stroke-width="5" marker-end="url(#am)"/>
+      <path d="M 760 408 L 760 55 L 502 55" fill="none" stroke="#F2B33D" stroke-width="5" stroke-dasharray="14 10" marker-end="url(#am)"/>
+    </svg>
+    <div class="box" style="left:0; top:0; width:500px; height:110px; display:flex; align-items:center;">Agent output</div>
+    <div class="box" style="left:0; top:180px; width:500px; height:174px;"><small>Manager</small>Scores it on a pass/fail checklist</div>
+    <div class="decision" style="left:80px; top:424px; width:340px; height:122px;">10/10?</div>
+    <div class="tag teal" style="left:274px; top:570px;">Yes</div>
+    <div class="box" style="left:0; top:634px; width:500px; height:110px; display:flex; align-items:center; border:3px solid #4FB3BF;">Next agent</div>
+    <div class="tag accent" style="left:480px; top:436px;">No</div>
+    <div class="box" style="left:600px; top:410px; width:320px; border:3px solid #F2B33D;"><small style="color:#F2B33D">Sent back</small>with the failed item named</div>
+  </div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>3/7</span></div>
+</section>
+
+<!-- 4. Hook Writer checklist -->
+<section class="slide">
+  <div class="eyebrow">Example checklist</div>
+  <h2>The Hook Writer’s checklist</h2>
+  <ul class="checks">
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4FB3BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>210 characters or fewer</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4FB3BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A specific number or concrete claim</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4FB3BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Makes sense alone</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4FB3BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Zero writing-rule breaks</li>
+    <li><span class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#4FB3BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Beats 3 rival hooks the manager writes</li>
+  </ul>
+  <p class="note">One failed item and the hook goes back with <span class="accent">that item named.</span></p>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>4/7</span></div>
+</section>
+
+<!-- 5. Rework cap -->
+<section class="slide">
+  <div class="eyebrow">The limit</div>
+  <h2>Rework stops after<br><span class="accent">3 rounds.</span></h2>
+  <div class="rounds">
+    <div class="round"><span>Round</span>1</div>
+    <div class="arrow">&rarr;</div>
+    <div class="round"><span>Round</span>2</div>
+    <div class="arrow">&rarr;</div>
+    <div class="round stop"><span>Round</span>3</div>
+  </div>
+  <p class="result">Then I see the best version<br>and what still fails.</p>
+  <div class="human">
+    <div class="bar"></div>
+    <div><small>Human check</small><p>I approve the first 5 posts myself before they go to Typefully.</p></div>
+  </div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>5/7</span></div>
+</section>
+
+<!-- 6. Copy the structure -->
+<section class="slide">
+  <div class="eyebrow">Your turn</div>
+  <h2>Copy the structure</h2>
+  <p class="sub">You can copy it today.</p>
+  <div class="steps">
+    <div class="step"><div class="k">1</div><p>One task per agent</p></div>
+    <div class="step"><div class="k">2</div><p>A written pass/fail checklist for each</p></div>
+    <div class="step"><div class="k">3</div><p>A cap on rework rounds</p></div>
+  </div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>6/7</span></div>
+</section>
+
+<!-- 7. Closing -->
+<section class="slide close">
+  <div class="eyebrow">Your answer</div>
+  <h2>What do you always check in <span class="accent">AI output</span> before you use it?</h2>
+  <div class="rule"></div>
+  <p class="sub">The next 4 posts come from this same system.</p>
+  <div class="sig">Shrikant Ahire<span class="sep">|</span>AI with Shrikant</div>
+  <div class="footer"><span class="brand">AI with Shrikant</span><span>7/7</span></div>
+</section>
+
+</body>
+</html>
