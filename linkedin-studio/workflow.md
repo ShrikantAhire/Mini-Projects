@@ -12,9 +12,9 @@ The manager is the main Claude Code session. In Claude Code, sub-agents cannot s
 6. Show Shrikant the post, the visual and the scorecard.
 
 ## After Shrikant approves 5 posts
-1. Upload media to Typefully, create each post as a LinkedIn draft.
-2. Add a row to the Notion Content Queue (Publisher = Typefully, Approved by me ticked by Shrikant).
-3. Schedule only after Shrikant checks the drafts in Typefully.
+1. Publisher is Buffer (Shrikant's choice, 5 Dec 2026; Typefully's monthly publish limit was used up). Media goes in by public file URL (the repo's raw GitHub links). Free plan: no first comment, so Shrikant pastes it after posting.
+2. Add a row to the Notion Content Queue (Publisher = Buffer, Approved by me ticked by Shrikant).
+3. Schedule or post only after Shrikant approves the post.
 4. Paid tools (video credits, Apollo, etc.) need Shrikant's yes first, every time.
 
 ## Visual style (Shrikant's brand kit, "Modern AI". Use for every image, GIF, carousel and video)

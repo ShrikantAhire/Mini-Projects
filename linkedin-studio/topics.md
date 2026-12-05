@@ -2,7 +2,7 @@
 
 | # | Topic | Pillar | Format | Status |
 |---|---|---|---|---|
-| 1 | Building an 8-agent LinkedIn post writer with a 10/10 manager | Build in public | Carousel | Approved by Shrikant |
+| 1 | Building an 8-agent LinkedIn post writer with a 10/10 manager | Build in public | Carousel | Posted via Buffer, 5 Dec 2026 |
 | 2 | My morning brief reads Calendar and Gmail, read only on purpose | Build in public | Video (animated, built in code) | Ready for Shrikant |
 | 3 | My Claude OS: 3 Projects, each with one "Never" line | Using Claude better | GIF | Ready for Shrikant |
 | 4 | decision-matrix skill: options in, one recommendation out | Claude for operations | GIF | Waiting: Shrikant to name a real decision |
