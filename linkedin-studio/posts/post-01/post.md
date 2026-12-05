@@ -22,7 +22,7 @@ One failed item and the hook goes back with that item named.
 
 Rework stops after 3 rounds. Then I see the best version and what still fails.
 
-I approve the first 5 posts myself before they go to Typefully.
+I approve the first 5 posts myself before they go to Buffer.
 
 I build AI systems for my own work and share them here.
 
@@ -57,5 +57,5 @@ Monday 7 December 2026, 9:15 AM IST. The queued post for that slot (brand voice 
 
 ## CHARACTER COUNT
 
-Post text only (hashtags excluded, line breaks counted as 1 character each): 1,276 characters (limit 1,300).
-With hashtags appended after a blank line: 1,346 characters.
+Post text only (hashtags excluded, line breaks counted as 1 character each): 1,273 characters (limit 1,300).
+With hashtags appended after a blank line: 1,343 characters.
