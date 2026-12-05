@@ -17,8 +17,23 @@ The manager is the main Claude Code session. In Claude Code, sub-agents cannot s
 3. Schedule only after Shrikant checks the drafts in Typefully.
 4. Paid tools (video credits, Apollo, etc.) need Shrikant's yes first, every time.
 
-## Visual style
-- Background #0F1B2D (deep navy), cards #17263D, text #F4F1EA (warm white)
-- Accent #F2B33D (mustard, matches the stick character's scarf), secondary #4FB3BF (teal)
-- Font: Inter (bold 700 headlines, 500 body)
-- Footer on every visual: "AI with Shrikant" small, bottom left
+## Visual style (Shrikant's brand kit, "Modern AI". Use for every image, GIF, carousel and video)
+| Colour | Hex | Role |
+|---|---|---|
+| Forest Green | #10251D | Primary: dark slide and video backgrounds |
+| Warm Off-white | #F5F3EC | Background: light slides, text on dark |
+| Lime | #B7E36A | Accent: highlights on dark, CTA backgrounds |
+| Charcoal | #202522 | Text on light backgrounds |
+| Muted Sage | #8B958C | Secondary: lines, small labels on dark only |
+| White | #FFFFFF | Contrast |
+
+Rules from the kit:
+- No bright AI gradients. Flat, consistent dark green + off-white + lime.
+- Reels and videos: forest green background, off-white text, lime highlights.
+- Carousels: alternate off-white and forest green slides.
+- Headlines: bold, charcoal (on off-white) or off-white (on green).
+- Important words: lime on green slides, forest green on off-white slides (lime on off-white is unreadable).
+- CTA: lime background with dark (forest green or charcoal) text.
+- Muted Sage fails contrast on off-white for body text: use it only for lines, dividers and small labels on green.
+- Font: Inter (bold 700 headlines, 500 body).
+- Footer on every visual: "AI with Shrikant" small, bottom left.
