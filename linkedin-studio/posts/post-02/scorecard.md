@@ -8,3 +8,7 @@
 | 3 | Body Writer | 1 | 9/10 | "Read only is an instruction in the task, not a technical lock." uses a not-X-Y shape (rule 5 risk) and undercuts the hook's point; the hook already says "is told". |
 | 3 | Body Writer | 2 (manager fix) | 10/10 | Line removed. 156 to 145 words. Everything else traceable to the Playbook. |
 | 4 | CTA Writer | 1 | 10/10 | "What is one action you would never let an AI routine take without you checking first?" 85 chars. Answers will differ by role. Note: close to post 3 CTA theme; schedule them apart. |
+| 5 | Voice Editor | 1 | 9/10 | Good edits (list under colon, "My design rule is that..."). One edit changed a fact: "It arrives as a phone push notification" (Playbook: a push alert tells him when it finishes). |
+| 5 | Voice Editor | 2 (manager fix) | 10/10 | Changed to "A phone push notification tells me when it is ready." Total 1,121 chars. |
+| 7 | Caption & Hashtags | 1 | 9/10 | First comment repeated the output sections already in the post. |
+| 7 | Caption & Hashtags | 2 (manager fix) | 10/10 | Comment rewritten as a paste-ready starting instruction built only from brief facts (not presented as his exact prompt). |

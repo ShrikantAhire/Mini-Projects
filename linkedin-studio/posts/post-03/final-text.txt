@@ -1,0 +1,23 @@
+Video work fails on invented trend data, LinkedIn on AI-sounding phrasing, client work on made-up numbers. So each of my 3 Claude Projects ends its prompt with a different Never line.
+
+Each system prompt has 4 parts: Who, Domain, Format, Never.
+
+YouTube Automation covers niche research, titles, scripts and upload metadata.
+The prompt ends: never invent view counts, earnings or trend data without a source.
+
+LinkedIn Automation handles research, posts, carousels and captions.
+Its Never line bans em dashes, emojis, tee-ups, buzzwords and made-up stats.
+
+Work OS runs CRM, BRDs, dashboards and emails for client work.
+Its rule: never invent numbers, client facts or account data.
+
+The three Never lines share one more rule: never publish, post or send anything without asking.
+
+Keeping them separate also stops client data mixing with public content.
+
+Your first step today: pick the area of work where Claude fails you most.
+
+Write its last mistake as one Never line.
+Add it as the last line of that Project's system prompt.
+
+If you added one Never line to your Claude prompt today, what would it say?

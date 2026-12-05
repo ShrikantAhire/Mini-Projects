@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post 2: morning brief video source</title>
+<!--
+  Every frame is a pure function of t (seconds): window.render(t).
+  Rendered by render_video.js (Playwright) and encoded with ffmpeg.
+  Brand kit "Modern AI": forest green bg, off-white text, lime highlights, Inter.
+-->
+<style>
+  @font-face { font-family: 'Inter'; font-weight: 500; src: url('file:///usr/share/fonts/opentype/inter/Inter-Medium.otf'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf'); }
+  @font-face { font-family: 'Inter'; font-weight: 700; src: url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf'); }
+  :root {
+    --green: #10251D; --off: #F5F3EC; --lime: #B7E36A; --char: #202522; --sage: #8B958C; --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--green); }
+  body { font-family: 'Inter', sans-serif; color: var(--off); -webkit-font-smoothing: antialiased; position: relative; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .label { font-size: 28px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
+  .lime { color: var(--lime); }
+  .footer { position: absolute; left: 80px; bottom: 64px; font-size: 28px; font-weight: 500; color: var(--sage); }
+  .a { will-change: opacity, transform; }
+
+  /* Scene 1: time card */
+  #s1 .label { position: absolute; left: 80px; top: 150px; }
+  #clock { position: absolute; left: 50%; top: 300px; width: 420px; height: 420px; margin-left: -210px;
+           border-radius: 50%; border: 6px solid var(--off); }
+  #clock .tick { position: absolute; left: 50%; top: 50%; width: 6px; height: 26px; margin-left: -3px; background: var(--sage); border-radius: 3px; }
+  #clock .tick.major { background: var(--off); height: 36px; }
+  #clock .hand { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; border-radius: 8px; }
+  #hourHand { width: 16px; height: 110px; margin-left: -8px; background: var(--off); }
+  #minHand { width: 10px; height: 160px; margin-left: -5px; background: var(--lime); }
+  #clock .pin { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--lime); }
+  #s1 .big { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; letter-spacing: -0.03em; }
+  #time { top: 790px; font-size: 140px; line-height: 1; }
+  #weekday { top: 960px; font-size: 76px; line-height: 1; }
+
+  /* Scene 2: chained steps */
+  #s2 .label { position: absolute; left: 80px; top: 130px; }
+  #s2 h2 { position: absolute; left: 80px; top: 186px; font-size: 84px; font-weight: 700; letter-spacing: -0.03em; }
+  .step { position: absolute; left: 80px; width: 920px; height: 170px; border: 3px solid var(--sage); border-radius: 28px;
+          display: flex; align-items: center; padding: 0 44px; background: var(--green); }
+  .step .num { flex: 0 0 92px; height: 92px; border-radius: 50%; background: var(--lime); color: var(--green);
+               font-size: 48px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step .txt { margin-left: 40px; font-size: 48px; font-weight: 700; letter-spacing: -0.015em; }
+  #step1 { top: 380px; } #step2 { top: 640px; } #step3 { top: 900px; }
+  .link { position: absolute; left: 167px; width: 6px; background: var(--lime); transform-origin: 50% 0; border-radius: 3px; }
+  #link1 { top: 550px; height: 90px; } #link2 { top: 810px; height: 90px; }
+
+  /* Scene 3: phone card */
+  #s3 .label { position: absolute; left: 80px; top: 110px; }
+  #s3 h2 { position: absolute; left: 80px; top: 162px; font-size: 72px; font-weight: 700; letter-spacing: -0.03em; }
+  #phone { position: absolute; left: 190px; top: 300px; width: 700px; height: 720px; background: var(--off); color: var(--char);
+           border-radius: 56px; border: 10px solid #0B1A14; padding: 44px 48px; box-shadow: 0 0 0 3px var(--sage); }
+  #phone .notch { position: absolute; left: 50%; top: 16px; width: 150px; height: 10px; margin-left: -75px; border-radius: 6px; background: #CFCBBE; }
+  #phone .ph-top { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
+  #phone .ph-title { font-size: 44px; font-weight: 700; color: var(--green); letter-spacing: -0.02em; }
+  #phone .ph-time { font-size: 30px; font-weight: 600; color: var(--char); }
+  #phone .rule { height: 3px; background: #DAD6C9; margin: 22px 0 10px; }
+  .sec { margin-top: 26px; }
+  .sec h3 { display: inline-block; font-size: 36px; font-weight: 700; color: var(--green); letter-spacing: -0.01em;
+            padding-bottom: 6px; background-image: linear-gradient(var(--lime), var(--lime)); background-repeat: no-repeat;
+            background-position: 0 100%; background-size: 0% 8px; }
+  .bar { height: 20px; border-radius: 10px; background: #DAD6C9; margin-top: 16px; transform-origin: 0 50%; }
+  #s3 .under { position: absolute; left: 0; right: 0; top: 1080px; text-align: center; font-size: 40px; font-weight: 600; }
+
+  /* Scene 4: read only */
+  #s4 .label { position: absolute; left: 80px; top: 150px; }
+  #s4 h2 { position: absolute; left: 80px; top: 200px; font-size: 140px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+  .act { position: absolute; left: 80px; font-size: 80px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .act .strike { position: absolute; left: -10px; right: -10px; top: 50%; height: 10px; margin-top: -2px; background: var(--lime);
+                 border-radius: 5px; transform-origin: 0 50%; }
+  #act1 { top: 440px; } #act2 { top: 560px; } #act3 { top: 680px; } #act4 { top: 800px; }
+  #s4 .sub { position: absolute; left: 80px; width: 920px; top: 960px; font-size: 48px; font-weight: 500; line-height: 1.3; }
+
+  /* Scene 5: close */
+  #s5 h1 { position: absolute; left: 80px; right: 80px; top: 430px; font-size: 150px; font-weight: 700; letter-spacing: -0.045em; line-height: 1.02; }
+  #s5 .bar5 { position: absolute; left: 80px; top: 790px; width: 200px; height: 10px; background: var(--lime); border-radius: 5px; transform-origin: 0 50%; }
+  #s5 .byline { position: absolute; left: 80px; top: 850px; font-size: 36px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<section class="scene" id="s1">
+  <div class="label a" id="s1label">My morning brief</div>
+  <div id="clock" class="a">
+    <div id="hourHand" class="hand"></div>
+    <div id="minHand" class="hand"></div>
+    <div class="pin"></div>
+  </div>
+  <div class="big a" id="time"><span class="lime">8:45 AM.</span></div>
+  <div class="big a" id="weekday">Every weekday.</div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="label a" id="s2label">Claude scheduled task</div>
+  <h2 class="a" id="s2title">3 chained steps</h2>
+  <div class="link a" id="link1"></div>
+  <div class="link a" id="link2"></div>
+  <div class="step a" id="step1"><div class="num">1</div><div class="txt">Read today's calendar</div></div>
+  <div class="step a" id="step2"><div class="num">2</div><div class="txt">Scan Gmail: last 24 hours</div></div>
+  <div class="step a" id="step3"><div class="num">3</div><div class="txt">Write the brief</div></div>
+</section>
+
+<section class="scene" id="s3">
+  <div class="label a" id="s3label">The brief</div>
+  <h2 class="a" id="s3title">Three named sections</h2>
+  <div id="phone" class="a">
+    <div class="notch"></div>
+    <div class="ph-top"><div class="ph-title">Morning brief</div><div class="ph-time">8:45 AM</div></div>
+    <div class="rule"></div>
+    <div class="sec a" id="sec1"><h3>Top 3 priorities</h3>
+      <div class="bar" style="width:92%"></div><div class="bar" style="width:78%"></div><div class="bar" style="width:85%"></div></div>
+    <div class="sec a" id="sec2"><h3>Meetings that need prep</h3>
+      <div class="bar" style="width:88%"></div><div class="bar" style="width:70%"></div></div>
+    <div class="sec a" id="sec3"><h3>Up to 5 emails to answer</h3>
+      <div class="bar" style="width:90%"></div><div class="bar" style="width:76%"></div><div class="bar" style="width:83%"></div></div>
+  </div>
+  <div class="under a" id="s3under">Scannable in under a minute.</div>
+</section>
+
+<section class="scene" id="s4">
+  <div class="label a" id="s4label">The safety rule</div>
+  <h2 class="a" id="s4title"><span class="lime">Read only.</span></h2>
+  <div class="act a" id="act1">Send<div class="strike"></div></div>
+  <div class="act a" id="act2">Reply<div class="strike"></div></div>
+  <div class="act a" id="act3">Label<div class="strike"></div></div>
+  <div class="act a" id="act4">Delete<div class="strike"></div></div>
+  <div class="sub a" id="s4sub">Actions come only after a few weeks of clean runs.</div>
+</section>
+
+<section class="scene" id="s5">
+  <h1 class="a" id="s5title">Start<br><span class="lime">read only.</span></h1>
+  <div class="bar5 a" id="s5bar"></div>
+  <div class="byline a" id="s5by">Shrikant Ahire | AI with Shrikant</div>
+</section>
+
+<div class="footer">AI with Shrikant</div>
+
+<script>
+  // Build clock ticks once (static).
+  (function () {
+    const c = document.getElementById('clock');
+    for (let i = 0; i < 12; i++) {
+      const d = document.createElement('div');
+      d.className = 'tick' + (i % 3 === 0 ? ' major' : '');
+      d.style.transform = `rotate(${i * 30}deg) translateY(-${i % 3 === 0 ? 192 : 186}px)`;
+      d.style.transformOrigin = '50% 0';
+      c.appendChild(d);
+    }
+  })();
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };          // easeOutCubic
+  const p = (t, start, dur) => ease((t - start) / dur);                          // eased progress
+  const $ = id => document.getElementById(id);
+
+  // Fade + rise in, starting at `start`.
+  function rise(id, t, start, dist = 30, dur = 0.6) {
+    const k = p(t, start, dur);
+    const el = $(id);
+    el.style.opacity = k;
+    el.style.transform = `translateY(${(1 - k) * dist}px)`;
+  }
+  // Scene visibility: fade in over 0.4 s, fade out over 0.4 s.
+  function scene(id, t, a, b, fadeOut = true, fadeIn = true) {
+    let o = 0;
+    if (t >= a && t < b + 0.001) {
+      o = fadeIn ? clamp((t - a) / 0.4) : 1;
+      if (fadeOut) o = Math.min(o, clamp((b - t) / 0.4));
+    }
+    $(id).style.opacity = o;
+    $(id).style.visibility = o > 0 ? 'visible' : 'hidden';
+  }
+
+  window.DURATION = 32;
+  window.render = function (t) {
+    // Scene 1: 0 to 4 s
+    scene('s1', t, 0, 4, true, false);   // background visible from frame 0; elements animate in
+    rise('s1label', t, 0.0, 20, 0.5);
+    { const k = p(t, 0.1, 0.7); $('clock').style.opacity = k; $('clock').style.transform = `scale(${0.85 + 0.15 * k})`; }
+    { const k = p(t, 0.3, 1.2);                       // hands sweep from 12:00 to 8:45
+      $('minHand').style.transform = `rotate(${270 * k}deg)`;
+      $('hourHand').style.transform = `rotate(${262.5 * k}deg)`; }
+    rise('time', t, 0.9);
+    rise('weekday', t, 1.4);
+
+    // Scene 2: 4 to 13 s
+    scene('s2', t, 4, 13);
+    rise('s2label', t, 4.1, 20, 0.5);
+    rise('s2title', t, 4.2);
+    rise('step1', t, 4.9, 40, 0.7);
+    $('link1').style.opacity = t > 6.0 ? 1 : 0; $('link1').style.transform = `scaleY(${p(t, 6.0, 0.6)})`;
+    rise('step2', t, 6.5, 40, 0.7);
+    $('link2').style.opacity = t > 7.9 ? 1 : 0; $('link2').style.transform = `scaleY(${p(t, 7.9, 0.6)})`;
+    rise('step3', t, 8.4, 40, 0.7);
+
+    // Scene 3: 13 to 21 s
+    scene('s3', t, 13, 21);
+    rise('s3label', t, 13.1, 20, 0.5);
+    rise('s3title', t, 13.2);
+    rise('phone', t, 13.4, 120, 0.8);
+    [['sec1', 14.4], ['sec2', 15.6], ['sec3', 16.8]].forEach(([id, s]) => {
+      rise(id, t, s, 20, 0.5);
+      const sec = $(id);
+      sec.querySelector('h3').style.backgroundSize = `${100 * p(t, s + 0.3, 0.5)}% 8px`;
+      sec.querySelectorAll('.bar').forEach((b, i) => { b.style.transform = `scaleX(${p(t, s + 0.4 + i * 0.18, 0.5)})`; });
+    });
+    rise('s3under', t, 18.0);
+
+    // Scene 4: 21 to 28 s
+    scene('s4', t, 21, 28);
+    rise('s4label', t, 21.1, 20, 0.5);
+    rise('s4title', t, 21.2);
+    ['act1', 'act2', 'act3', 'act4'].forEach((id, i) => {
+      rise(id, t, 21.7 + i * 0.25, 30, 0.5);
+      const s = $(id).querySelector('.strike');
+      s.style.transform = `scaleX(${p(t, 22.9 + i * 0.45, 0.4)})`;
+    });
+    rise('s4sub', t, 24.9);
+
+    // Scene 5: 28 to 32 s (holds to the end)
+    scene('s5', t, 28, 32, false);
+    rise('s5title', t, 28.1, 40, 0.7);
+    $('s5bar').style.opacity = t > 28.7 ? 1 : 0; $('s5bar').style.transform = `scaleX(${p(t, 28.7, 0.5)})`;
+    rise('s5by', t, 29.0, 20, 0.6);
+  };
+  window.render(0);
+</script>
+</body>
+</html>

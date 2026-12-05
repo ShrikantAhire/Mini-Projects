@@ -8,3 +8,4 @@
 | 4 | CTA Writer | 1 | 10/10 | "Which of these 6 steps do you skip most when a research deadline is close?" 74 chars. Answerable with a step name; no follow promise (per Shrikant's post 1 edit). |
 | 5 | Voice Editor | 1 | 10/10 | No edits needed. Flagged "evidence table" not set up in step 6; manager fixed step 6 to "then the evidence table" (Playbook wording). Total 1,146 chars. |
 | 7 | Caption & Hashtags | 1 | 10/10 | Comment adds the third check the post leaves out. Slot Fri 18 Dec 9:15 AM IST. |
+| 6 | Visual Creator | 1 | 10/10 | 8 slides, brand kit, progress bar per step, adds detail beyond the text (why internal first, original sources). Checked by manager on previews. |

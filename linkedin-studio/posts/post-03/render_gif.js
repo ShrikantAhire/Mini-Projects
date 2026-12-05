@@ -50,9 +50,9 @@ const FPS = 10;
     await page.screenshot({ path: path.join(framesDir, `f${String(i).padStart(4, '0')}.png`) });
   }
 
-  // One preview per text state, taken at the fully revealed hold
-  const states = [2.0, 5.8, 9.7, 13.6, 17.0];
-  const names = ['state-1-title', 'state-2-youtube', 'state-3-linkedin', 'state-4-workos', 'state-5-closing'];
+  // 4 previews (title, first card, last card, closing); the LinkedIn card is checked from extracted GIF frames.
+  const states = [2.0, 5.8, 13.6, 17.0];
+  const names = ['state-1-title', 'state-2-youtube', 'state-3-workos', 'state-4-closing'];
   for (let i = 0; i < states.length; i++) {
     await page.evaluate(t => render(t), states[i]);
     await page.screenshot({ path: path.join(dir, 'previews', `${names[i]}.png`) });

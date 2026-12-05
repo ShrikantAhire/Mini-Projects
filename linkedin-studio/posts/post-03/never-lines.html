@@ -101,7 +101,7 @@
 
 <script>
   // Timeline in seconds. FADE = crossfade length between scenes.
-  const FADE = 0.3, REVEAL_AT = 1.2, REVEAL = 0.4;
+  const FADE = 0.4, REVEAL_AT = 1.2, REVEAL = 0.4;
   const TL = [
     { id: 's-title', start: 0.0,  end: 2.4 },
     { id: 's-p1',    start: 2.4,  end: 6.3, never: true },
@@ -109,18 +109,20 @@
     { id: 's-p3',    start: 10.2, end: 14.1, never: true },
     { id: 's-close', start: 14.1, end: 17.4 },
   ];
-  const TOTAL = 17.7; // last 0.3 s fades closing back into the title, so the loop is seamless
+  const TOTAL = 17.8; // last 0.4 s fades closing back into the title, so the loop is seamless
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => x * x * (3 - 2 * x);
 
   function render(t) {
     TL.forEach((s, i) => {
       let o = 0;
-      if (t >= s.start && t < s.end) o = (i === 0) ? 1 : ease(clamp((t - s.start) / FADE));
-      // the outgoing scene fades out while the next fades in
-      if (t >= s.end && t < s.end + FADE) o = 1 - ease(clamp((t - s.end) / FADE));
-      // loop: title fades in during the final FADE
-      if (i === 0 && t >= TOTAL - FADE) o = ease(clamp((t - (TOTAL - FADE)) / FADE));
+      const H = FADE / 2;
+      // incoming scene fades in during the second half of the transition
+      if (t >= s.start && t < s.end) o = (i === 0) ? 1 : ease(clamp((t - s.start - H) / H));
+      // outgoing scene fades out during the first half, so text never overlaps
+      if (t >= s.end && t < s.end + H) o = 1 - ease(clamp((t - s.end) / H));
+      // loop: title fades in during the second half of the final FADE
+      if (i === 0 && t >= TOTAL - H) o = ease(clamp((t - (TOTAL - H)) / H));
       const el = document.getElementById(s.id);
       el.style.opacity = o;
       if (s.never) {
