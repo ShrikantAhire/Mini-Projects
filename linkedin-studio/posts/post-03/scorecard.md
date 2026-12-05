@@ -10,3 +10,6 @@
 | 5 | Voice Editor | 2 (manager fix) | 10/10 | Changed to "Its rule: never invent numbers, client facts or account data." Total 1,104 chars. |
 | 7 | Caption & Hashtags | 1 | 10/10 | Comment gives the 4-part prompt template; no client named. Slot Thu 17 Dec. |
 | 6 | Visual Creator | 1 | 10/10 | GIF 1080x1080, 17.8 s, 0.42 MB, loops. Brand colours exact. Card and closing text taken from the post (script and preview check). Title "3 Claude Projects. 3 Never lines." restates the hook. |
+| 7 | Caption & Hashtags | 2 (manager fix) | 10/10 | Alt text now covers the GIF's closing card; first comment word order matches the post ("publish, post or send"). |
+| 8 | Merger | 1 | 10/10 | post.md text identical to final-text.txt (script check). 1,104 chars, no em dashes. |
+| M | Manager final review | 1 | 10/10 | Hook, 3 Never lines, GIF and CTA tell one story. Ready for Shrikant. |
