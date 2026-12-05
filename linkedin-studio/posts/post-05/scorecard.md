@@ -9,3 +9,5 @@
 | 5 | Voice Editor | 1 | 10/10 | No edits needed. Flagged "evidence table" not set up in step 6; manager fixed step 6 to "then the evidence table" (Playbook wording). Total 1,146 chars. |
 | 7 | Caption & Hashtags | 1 | 10/10 | Comment adds the third check the post leaves out. Slot Fri 18 Dec 9:15 AM IST. |
 | 6 | Visual Creator | 1 | 10/10 | 8 slides, brand kit, progress bar per step, adds detail beyond the text (why internal first, original sources). Checked by manager on previews. |
+| 8 | Merger | 1 | 10/10 | post.md text identical to final-text.txt (script check). 1,146 chars, no em dashes. |
+| M | Manager final review | 1 | 10/10 | Hook, 6 steps, carousel and CTA tell one story. Ready for Shrikant. |
