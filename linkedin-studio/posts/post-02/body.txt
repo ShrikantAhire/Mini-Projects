@@ -1,0 +1,17 @@
+It runs as a Claude scheduled task in 3 chained steps:
+
+1. Read today's calendar: times and attendees, Asia/Kolkata time zone.
+2. Scan Gmail: unread or flagged mail from the last 24 hours that needs a reply.
+3. Write the brief.
+
+The brief always has three named sections, scannable in under a minute.
+
+Top 3 priorities.
+Meetings that need prep, with one line on what to prepare.
+Up to 5 emails to answer, with a suggested direction for each.
+
+Phone push notification is on. Email notification is off, so the brief does not add to the inbox it summarises.
+
+My design rule: automation starts read only. I add actions such as drafting or sending only after a routine has run cleanly for a few weeks.
+
+To copy it today, build step 1 alone: a scheduled task that lists today's meetings, with the read-only instruction.

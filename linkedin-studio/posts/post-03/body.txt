@@ -1,0 +1,19 @@
+Each system prompt has 4 parts: Who, Domain, Format, Never.
+
+YouTube Automation handles niche research, titles, scripts and upload metadata.
+Never: invent view counts, earnings or trend data without a source.
+
+LinkedIn Automation handles research, posts, carousels and captions.
+Never: em dashes, emojis, tee-ups, buzzwords or made-up stats.
+
+Work OS handles CRM, BRDs, dashboards and emails for client work.
+Never: invent numbers, client facts or account data.
+
+All three end with the same rule: never publish, post or send anything without asking.
+
+Keeping them separate also stops client data mixing with public content.
+
+Your first step today: pick the area of work where Claude fails you most.
+
+Write its last mistake as one Never line.
+Add it as the last line of that Project's system prompt.

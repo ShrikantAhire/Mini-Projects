@@ -5,3 +5,6 @@
 | 1 | Topic Scout | 1 | 10/10 | Format changed by manager from screen recording to animated video (no recording exists). |
 | 2 | Hook Writer | 1 | 9/10 | "It never sends..." overstates: the Playbook says the task is told not to send. Facts rule. |
 | 2 | Hook Writer | 2 (manager fix) | 10/10 | Changed to "It is told never to send, reply, label or delete anything" (189 chars, verified). Beat rivals ("My first automation of the day is read only...", "If my morning brief has a bad run, nothing breaks...", "Every automation I build starts read only...") because it shows schedule, inputs and the safety rule together. |
+| 3 | Body Writer | 1 | 9/10 | "Read only is an instruction in the task, not a technical lock." uses a not-X-Y shape (rule 5 risk) and undercuts the hook's point; the hook already says "is told". |
+| 3 | Body Writer | 2 (manager fix) | 10/10 | Line removed. 156 to 145 words. Everything else traceable to the Playbook. |
+| 4 | CTA Writer | 1 | 10/10 | "What is one action you would never let an AI routine take without you checking first?" 85 chars. Answers will differ by role. Note: close to post 3 CTA theme; schedule them apart. |
