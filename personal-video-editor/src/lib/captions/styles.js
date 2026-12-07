@@ -42,8 +42,8 @@ export function fontString(s, unit, scale = 1) {
 }
 
 /** Break words into centred lines no wider than maxWidth. Returns per-word boxes. */
-export function layoutWords(ctx, texts, maxWidth, lineHeight) {
-  const space = ctx.measureText(' ').width;
+export function layoutWords(ctx, texts, maxWidth, lineHeight, gap = 1) {
+  const space = ctx.measureText(' ').width * gap;
   const lines = [[]];
   let lineW = 0;
   texts.forEach((text, i) => {
@@ -107,7 +107,7 @@ const hormozi = {
     ctx.textBaseline = 'middle';
     const texts = chunk.words.map((w) => prep(w.text, s));
     const lh = s.size * unit * 1.15;
-    const { boxes } = layoutWords(ctx, texts, W * 0.86, lh);
+    const { boxes } = layoutWords(ctx, texts, W * 0.86, lh, 1.8); // extra gap: the active word scales up
     const cy = H * s.positionY;
     if (s.background) drawBlockBg(ctx, boxes, cy, lh, s, unit);
     ctx.shadowColor = 'rgba(0,0,0,0.55)';

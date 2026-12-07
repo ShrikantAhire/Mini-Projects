@@ -17,7 +17,11 @@ export function probeVideo(url) {
     v.preload = 'metadata';
     v.muted = true;
     v.onloadedmetadata = () => {
-      const done = () => resolve({ duration: v.duration, width: v.videoWidth, height: v.videoHeight });
+      const done = () => {
+        resolve({ duration: v.duration, width: v.videoWidth, height: v.videoHeight });
+        v.removeAttribute('src'); // release the file so the caller can revoke the URL
+        v.load();
+      };
       // some WebM files report Infinity until you seek to the end
       if (!Number.isFinite(v.duration)) {
         v.currentTime = 1e9;
