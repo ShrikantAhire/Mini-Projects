@@ -4,22 +4,47 @@
  */
 import { sourceToTimeline } from '../time.js';
 
-/** Words whose midpoint survived the edit, mapped to timeline time. */
+/**
+ * Words that survived the edit, mapped to timeline time.
+ * A word is kept if its start, middle or end is still in a clip: speech-to-text
+ * often stretches a word's end into the following silence, which may have been cut.
+ */
 export function timelineWords(clips, words) {
   const out = [];
   for (const w of words) {
-    const mid = (w.start + w.end) / 2;
-    const tm = sourceToTimeline(clips, mid);
-    if (tm == null) continue;
+    const len = Math.max(0.001, w.end - w.start);
+    const probes = [w.start + Math.min(0.03, len / 4), (w.start + w.end) / 2, w.end - Math.min(0.03, len / 4)];
+    const hits = probes.map((s) => sourceToTimeline(clips, s));
+    const first = hits.findIndex((h) => h != null);
+    if (first < 0) {
+      // Entirely inside a cut. Transcribers often stamp a sentence's last word late,
+      // into the pause that the silence remover just cut. If the word sits within 1s
+      // after the end of a kept clip, show it at that cut point instead of losing it.
+      const snap = snapToCut(clips, w.start);
+      if (snap != null) out.push({ id: w.id, text: w.text, tStart: Math.max(0, snap - 0.3), tEnd: snap + 0.15, snapped: true });
+      continue;
+    }
+    const anchor = hits[first];
     let ts = sourceToTimeline(clips, w.start);
-    let te = sourceToTimeline(clips, Math.max(w.start, w.end - 1e-3));
+    let te = null;
+    for (let i = hits.length - 1; i >= 0; i--) if (hits[i] != null) { te = hits[i]; break; }
     // word crosses a cut: clamp to the part that survived
-    if (ts == null || ts > tm) ts = tm - 0.05;
-    if (te == null || te < tm) te = tm + 0.05;
+    if (ts == null || ts > anchor) ts = anchor - 0.02;
+    if (te == null || te < anchor + 0.05) te = anchor + 0.05;
     out.push({ id: w.id, text: w.text, tStart: Math.max(0, ts), tEnd: te });
   }
   out.sort((a, b) => a.tStart - b.tStart);
   return out;
+}
+
+function snapToCut(clips, s) {
+  let t = 0;
+  let best = null;
+  for (const c of clips) {
+    t += (c.srcOut - c.srcIn) / c.speed;
+    if (c.srcOut <= s && s - c.srcOut <= 1.0) best = t;
+  }
+  return best;
 }
 
 /**
@@ -39,8 +64,8 @@ export function buildChunks(words, maxWords) {
     }
     cur.words.push(w);
   });
+  chunks.forEach((c) => (c.tStart = c.words[0].tStart));
   chunks.forEach((c, i) => {
-    c.tStart = c.words[0].tStart;
     const lastEnd = c.words[c.words.length - 1].tEnd;
     const next = chunks[i + 1];
     // hold the chunk a little after the last word, but never over the next chunk

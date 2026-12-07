@@ -125,7 +125,7 @@ export default function CaptionsPanel() {
         {job && (
           <div className="mt-2">
             <div className="h-1.5 overflow-hidden rounded bg-neutral-800">
-              <div className={`h-full bg-cyan-400 ${job.progress == null ? 'w-1/3 animate-pulse' : ''}`} style={job.progress != null ? { width: `${job.progress * 100}%` } : undefined} />
+              <div className={`h-full bg-cyan-400 ${!Number.isFinite(job.progress) ? 'w-1/3 animate-pulse' : ''}`} style={Number.isFinite(job.progress) ? { width: `${job.progress * 100}%` } : undefined} />
             </div>
             <div className="mt-1 text-xs text-neutral-400">{job.message}</div>
           </div>

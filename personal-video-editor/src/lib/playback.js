@@ -111,6 +111,7 @@ export class PlaybackEngine {
   seek(t) {
     const p = this.getProject();
     this.t = Math.max(0, Math.min(t, this.duration));
+    this.onTime?.(this.t);
     if (!p.clips.length) return this.draw();
     const loc = locate(p.clips, this.t);
     this.index = loc.index;
