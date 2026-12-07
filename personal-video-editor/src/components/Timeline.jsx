@@ -243,7 +243,7 @@ function SilenceMarks({ cuts, clips, pps }) {
     start += (c.srcOut - c.srcIn) / c.speed;
   }
   return bands.map((b, i) => (
-    <div key={i} className="pointer-events-none absolute top-0 bottom-0 z-10 border-x border-red-400/80 bg-red-500/35" style={{ left: b.l * pps, width: Math.max(1, (b.r - b.l) * pps) }} />
+    <div key={i} className="pointer-events-none absolute top-0 bottom-0 z-10 border-x-2 border-red-400 bg-red-600/60 bg-[repeating-linear-gradient(135deg,transparent_0_6px,rgba(0,0,0,0.35)_6px_12px)]" style={{ left: b.l * pps, width: Math.max(1, (b.r - b.l) * pps) }} />
   ));
 }
 

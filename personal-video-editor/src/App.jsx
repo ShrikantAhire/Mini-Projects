@@ -87,7 +87,7 @@ export default function App() {
       {toast && (
         <div
           data-testid="toast"
-          className={`fixed bottom-[316px] left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2 text-sm shadow-xl ${toast.kind === 'error' ? 'bg-red-600 text-white' : 'bg-neutral-100 text-neutral-900'}`}
+          className={`fixed top-14 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2 text-sm shadow-xl ${toast.kind === 'error' ? 'bg-red-600 text-white' : 'bg-neutral-100 text-neutral-900'}`}
         >
           {toast.message}
         </div>

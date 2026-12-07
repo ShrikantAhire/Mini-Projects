@@ -64,7 +64,7 @@ export default function SilencePanel() {
               {formatTime(total, true)} → {formatTime(total - saved, true)}. Red bands on the timeline show what goes.
             </div>
           </div>
-          <div className="scrollbar-thin mb-3 max-h-64 overflow-y-auto rounded-md border border-neutral-800" data-testid="silence-list">
+          <div className="scrollbar-thin mb-3 max-h-48 overflow-y-auto rounded-md border border-neutral-800" data-testid="silence-list">
             {preview.length === 0 && <div className="p-3 text-xs text-neutral-500">No silences found. Raise the threshold or lower the minimum length.</div>}
             {preview.map((c, i) => (
               <div key={i} className="flex items-center gap-2 border-b border-neutral-800 px-3 py-1.5 text-xs last:border-0 hover:bg-neutral-900">
@@ -80,7 +80,10 @@ export default function SilencePanel() {
             <button className="btn-ghost flex-1" onClick={() => set({ silencePreview: null })}>
               Cancel
             </button>
-            <button className="btn-primary flex-1" disabled={!enabled.length} data-testid="remove-silences" onClick={() => useEditor.getState().applyCuts(enabled)}>
+            <button className="btn-primary flex-1" disabled={!enabled.length} data-testid="remove-silences" onClick={() => {
+                useEditor.getState().applyCuts(enabled);
+                useEditor.getState().notify(`Removed ${enabled.length} silences (${saved.toFixed(1)}s)`);
+              }}>
               Remove Silences
             </button>
           </div>
