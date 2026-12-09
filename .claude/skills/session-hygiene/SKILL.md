@@ -17,7 +17,7 @@ Goal: cut token overhead without reducing what the model can see for the task at
    - Failing, needs authentication or not configured (suggest removing or fixing)
    - Duplicates (two servers doing the same job, e.g. Gmail direct and through Composio, or Apify listed twice)
 
-3. **Skills.** List skills in `.claude/skills/` in this repo with `ls`. For user-level skills, ask the user to run `/skills` or list them from their own machine. Flag duplicates and any skill with an overlapping description.
+3. **Skills.** List skills in `.claude/skills/` in this repo with `ls`. For user-level and plugin skills, read the Skills section of the `/context` output from step 1. Flag duplicates and any skill with an overlapping description.
 
 4. **Project instructions.** Check that `CLAUDE.md` exists at the repo root and is under about 200 lines. Flag it if it is longer.
 
@@ -27,6 +27,13 @@ Goal: cut token overhead without reducing what the model can see for the task at
    |---|---|---|---|
 
    Rank by saving. Mark each risk as none, low or medium. Do not recommend disabling a server the repo's current task needs.
+
+## Mid-session checkpoint
+
+If the user asks for a quick check during a task, skip steps 2 to 4. Read the context figure, and if it is above 50%:
+- List the constraints from the user's first message that must survive.
+- Suggest `/compact` with a focus line that names the task and those constraints, for example `/compact keep the notebook fix plan and the no-new-dependencies rule`.
+- If the task has changed, suggest `/clear` instead.
 
 ## Rules
 
