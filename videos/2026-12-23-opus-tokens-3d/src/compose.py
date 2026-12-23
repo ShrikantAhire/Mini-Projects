@@ -34,10 +34,10 @@ def head(im, t, t0, t1, big, small, col=CREAM, size=170, y=300):
     if not t0 <= t < t1: return
     p = (t-t0)/.3; al = min(1, p*2.2)*min(1, (t1-t)/.14); dy = (1-back(p))*46
     text(im, (X/2, y+dy), big, F(600, size), col, al); text(im, (X/2, y+size*.5+58+dy), small, F(600, 58), CREAM, al)
-def tag(im, t, t0, t1, an, s, off, col=CREAM):
+def tag(im, t, t0, t1, an, s, off, col=CREAM, size=56):
     if not t0 <= t < t1: return
-    al = min(1, (t-t0)/.2)*min(1, (t1-t)/.14); ax, ay = an[0]*X, (1-an[1])*Y; f = F(600, 56); w = f.getlength(s)/2+50
-    tx, ty = min(max(ax+off[0], w), X-w), ay+off[1]; q = back((t-t0)/.3); l = im.copy(); d = ImageDraw.Draw(l); ey = ty+(38 if off[1] < 0 else -38)
+    al = min(1, (t-t0)/.2)*min(1, (t1-t)/.14); ax, ay = an[0]*X, (1-an[1])*Y; f = F(600, size); w = f.getlength(s)/2+50
+    tx, ty = min(max(ax+off[0], w), X-w), ay+off[1]; q = back((t-t0)/.3); l = im.copy(); d = ImageDraw.Draw(l); ey = ty+(size*.68 if off[1] < 0 else -size*.68)
     d.line((ax, ay, ax+(tx-ax)*q, ay+(ey-ay)*q), fill=CREAM, width=6); d.ellipse((ax-11, ay-11, ax+11, ay+11), fill=CREAM); im.paste(l, (0, 0), Image.new('L', im.size, int(255*al))); text(im, (tx, ty), s, f, col, al)
 def frame(i):
     t, s, im, an = base(i); d = ImageDraw.Draw(im)
@@ -45,10 +45,10 @@ def frame(i):
         n = int(18701682*(.12+.88*ss(-.6, 2.7, t))) if t < 2.7 else 18701682; al = min(1, (3.8-t)/.12); f = F(600, 158); st = f'{n:,}'
         x = X/2-f.getlength('18,701,682')/2; text(im, (x, 300), st, f, CORAL, al, 'lm'); text(im, (X/2, 425), 'tokens for one 30-second reel', F(600, 58), CREAM, al)
     c2 = at(2, 'again', 1)
-    if s == 'ratio': tag(im, t, 4.05, 6.0, an['white'], 'Written by Claude: 0.5%', (60, -330)); head(im, t, 6.1, 8.6, '96%', 're-read from the session cache', CORAL, 210)
+    if s == 'ratio': tag(im, t, 4.05, 6.0, an['white'], 'Claude wrote 0.5%', (60, -400), CREAM, 104); head(im, t, 6.1, 8.6, '96%', 're-read from the session cache', CORAL, 210)
     tc = at(3, 'clear')-.25; head(im, t, tc, 13.2, '/clear', 'in Claude Code, for a new task', CYAN, 210)
     if s == 'clear': tag(im, t, at(3, 'files')-.2, 13.2, an['file'], 'Your files stay', (190, -230))
-    head(im, t, at(4, 'compact')-.25, 18.7, '/compact', 'for the same task', CORAL, 200)
+    head(im, t, at(4, 'compact')-.25, 18.7, '/compact', 'for the same task', CORAL, 170, 215)
     head(im, t, 18.95, 21.2, '/effort', 'lower it for simple jobs', CYAN, 190, 235)
     if s == 'dial':
         for k, n in enumerate(('low', 'medium', 'high', 'xhigh', 'max')): x, y, _ = an[f'n{k}']; text(im, (min(max(x*X, 110), X-110), (1-y)*Y), n, F(600, 54), CREAM)
