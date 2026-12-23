@@ -1,0 +1,6 @@
+My last 30-second reel used over 18 million tokens.
+Claude wrote half a percent of them. Most of the rest was the same session, read again and again.
+New task? Type slash clear. The old chat goes, your files stay.
+Same task? Type slash compact. It squeezes a long chat into a short summary.
+Simple job? Turn the effort down. Thinking is billed as output, at five times the input price.
+Save this for your next session.

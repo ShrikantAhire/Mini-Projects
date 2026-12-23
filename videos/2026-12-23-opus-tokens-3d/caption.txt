@@ -1,0 +1,15 @@
+My last 30-second reel used 18.7 million Opus 5.6 tokens. Claude wrote 0.5% of them. About 96% was the same session being re-read from cache.
+
+Cached tokens are cheap, but a long session still adds up. Three commands help in Claude Code:
+
+/clear when you start a new task. The chat goes, your project files stay.
+/compact when you are still on the same task. It turns a long chat into a short summary.
+/effort low for simple jobs. Thinking is billed as output, and on the API Opus 5.6 output costs 5 times the input price.
+
+Set the effort at the start of a session. Changing it midway can break the cache and cost you more.
+
+Save this for your next session.
+
+The 3D scenes were written in code by Claude and rendered in Blender. The voice is AI text to speech.
+
+#ClaudeCode #ClaudeAI #ClaudeOpus #AITools #3DAnimation
